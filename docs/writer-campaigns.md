@@ -13,7 +13,7 @@ pwsh scripts/start-run.ps1 -DryRun            # print the command and goal, chan
 pwsh scripts/start-run.ps1 -InstallShortcut   # write the two desktop shortcuts
 ```
 
-The desktop shortcuts "ScratchPad Claude campaign" and "ScratchPad Carbon campaign" run the first two lines. Their icons are the app icon with the runner's badge, rendered by `scripts/campaign-icon.py` into `%LOCALAPPDATA%\ScratchPad.Campaign`, never into the repository. The launcher turns every permission prompt off and sets the goal: the whole plan through `process-phase`, with no questions to the operator. It refuses a start that comes from a scheduled task. When a run guard is still active it names that session and waits for Enter before ending the guard with reason `handoff`.
+The desktop shortcuts "ScratchPad Claude campaign" and "ScratchPad Gemini campaign" run the first two lines. Their icons are the app icon with the runner's badge, rendered by `scripts/campaign-icon.py` into `%LOCALAPPDATA%\ScratchPad.Campaign`, never into the repository. The launcher turns every permission prompt off and sets the goal: the whole plan through `process-phase`, with no questions to the operator. It refuses a start that comes from a scheduled task. When a run guard is still active it names that session and waits for Enter before ending the guard with reason `handoff`.
 
 ## Ownership and switching
 
@@ -60,4 +60,4 @@ python -m unittest discover -s scripts/tests -p 'test_three*.py'
 python scripts/review-dispatch.py --check-pin
 ```
 
-Unit tests prove lifecycle logic, the payload shapes and the launcher's commands, not delivery of a hook into a real idle session. The Antigravity Stop hook and `schedule` heartbeat have not yet been observed in a live ScratchPad run: the first Carbon campaign is their proof, and its run file records what happened. Installation and tests do not arm a live campaign.
+Unit tests prove lifecycle logic, the payload shapes and the launcher's commands, not delivery of a hook into a real idle session. The Antigravity Stop hook and `schedule` heartbeat have not yet been observed in a live ScratchPad run: the first Gemini campaign is their proof, and its run file records what happened. Installation and tests do not arm a live campaign.

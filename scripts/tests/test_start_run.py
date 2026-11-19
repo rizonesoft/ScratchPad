@@ -53,7 +53,7 @@ class StartRun(unittest.TestCase):
                                       '-IconDir', str(self.root / 'icons'))
         self.assertEqual(code, 0, out)
         self.assertIn('ScratchPad Claude campaign.lnk', out)
-        self.assertIn('ScratchPad Carbon campaign.lnk', out)
+        self.assertIn('ScratchPad Gemini campaign.lnk', out)
         self.assertEqual(list(desktop.iterdir()), [])
         self.assertFalse((self.root / 'icons').exists())
 
