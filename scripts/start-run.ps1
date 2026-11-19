@@ -3,12 +3,12 @@
 # closes, it crashes or the machine restarts: nothing here, or anywhere in this repository, starts or resumes it.
 #
 #   pwsh scripts/start-run.ps1                    start the run in Claude Code (the latest Opus)
-#   pwsh scripts/start-run.ps1 -Runner agy        start it in Google Antigravity on Orchestrator (the Carbon runner)
+#   pwsh scripts/start-run.ps1 -Runner agy        start it in Google Antigravity on Gemini 4 Neon (medium effort)
 #   pwsh scripts/start-run.ps1 -InstallShortcut   put "ScratchPad Claude campaign" and "ScratchPad Carbon campaign" on
 #                                                 the desktop, each running the line above for its runner
 #   pwsh scripts/start-run.ps1 -DryRun            print what would run or be written, and change nothing
 #   pwsh scripts/start-run.ps1 -Model sonnet      start on another model
-#   pwsh scripts/start-run.ps1 -Effort high       start the Claude runner at another effort (default medium)
+#   pwsh scripts/start-run.ps1 -Effort high       start the runner at another effort (default medium)
 #   pwsh scripts/start-run.ps1 -TakeOver          end a held run guard without being asked, then start
 #
 # Adapted from the Conclave-SDK's own scripts/start-run.ps1 (the Windows launcher its Windows projects share; the
@@ -55,7 +55,7 @@ if ($env:CONCLAVE_AUTOMATION -and -not $InstallShortcut) {
 }
 $repo = Split-Path $PSScriptRoot
 $tokenName = 'CLAUDE_CODE_OAUTH_TOKEN'
-if (-not $Model) { $Model = if ($Runner -eq 'agy') { 'gemini-pro-orchestrator' } else { 'opus' } }
+if (-not $Model) { $Model = if ($Runner -eq 'agy') { 'gemini-4-neon-medium' } else { 'opus' } }
 if (-not $StateRoot) { $StateRoot = Join-Path $repo 'build' }
 
 # Each runner's shortcut: its name is also the window title, so the operator can tell the campaigns apart.
@@ -63,7 +63,7 @@ $shortcuts = @(
   @{ Runner = 'claude'; Name = 'ScratchPad Claude campaign'; Icon = 'scratchpad-campaign-claude.ico'
      Description = 'Start the ScratchPad campaign in Claude Code (the latest Opus)' },
   @{ Runner = 'agy'; Name = 'ScratchPad Carbon campaign'; Icon = 'scratchpad-campaign-carbon.ico'
-     Description = 'Start the ScratchPad campaign in Google Antigravity on Orchestrator (Carbon)' }
+     Description = 'Start the ScratchPad campaign in Google Antigravity on Gemini 4 Neon (medium effort)' }
 )
 $title = ($shortcuts | Where-Object { $_.Runner -eq $Runner }).Name
 
@@ -140,7 +140,8 @@ if ($Goal.Length -gt 4000) { "the goal is $($Goal.Length) characters; Claude Cod
 if ($Runner -eq 'agy') {
   # Antigravity takes its flags as --name=value; --prompt-interactive runs the goal and keeps the session open.
   $agent = 'agy'
-  $arguments = @("--model=$Model", '--dangerously-skip-permissions', "--prompt-interactive=$Goal")
+  $agyEffort = if ($Model -match '^(gemini-pro-orchestrator|Orchestrator\b)') { @() } else { @("--effort=$Effort") }
+  $arguments = @("--model=$Model") + $agyEffort + @('--dangerously-skip-permissions', "--prompt-interactive=$Goal")
 } else {
   $agent = 'claude'
   $session = [guid]::NewGuid().ToString()

@@ -44,7 +44,7 @@ class StartRun(unittest.TestCase):
         self.assertIn('No run guard was active', out)
         code, out = self.run_launcher('-DryRun', '-Runner', 'agy')
         self.assertEqual(code, 0, out)
-        self.assertIn('agy --model=gemini-pro-orchestrator --dangerously-skip-permissions', out)
+        self.assertIn('agy --model=gemini-4-neon-medium --effort=medium --dangerously-skip-permissions', out)
 
     def test_shortcut_dry_run_writes_nothing(self):
         desktop = self.root / 'desktop'
