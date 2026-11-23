@@ -7,3 +7,5 @@ Follow [AGENTS.md](./AGENTS.md). This file holds only what is specific to Google
 - Delegation in AGENTS.md names Claude Code's routed agents; on Antigravity use the Orchestrator's own built-in subagents for the same bounded read-only tasks, and keep all writes in the lead session.
 - Use `.agents/skills/local-tool-safety` before local tool, Windows/WSL, connector, mail, cloud, SQL, or outbound work.
 - Rules live in `.agents/rules/`.
+
+- On any section that touches a user interface file, read `.agents/rules/design-contract.md` (or `.claude/rules/design-contract.md`, else `AGENTS.md`) for the design contract, token source, static lint and rendered check.
