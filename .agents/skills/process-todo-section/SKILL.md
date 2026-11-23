@@ -37,7 +37,7 @@ Work the checklist top to bottom and tick each item when its `Done when` holds. 
 
 ## 3. Gates
 
-Follow `gates.md` beside this skill (it defers to `docs/testing.md`): clean build, every test of the feature, the feature's own Primary and Interactive tests, one capture checked for defects when the section changes something the user sees, and `validate`. Never the whole suite. Quote exit codes and pass, fail and skip counts. A red test of the feature blocks the stamp.
+Follow `gates.md` beside this skill (it defers to `docs/testing.md`): clean build, every test of the feature, the feature's own Primary and Interactive tests, one capture checked for defects when the section changes something the user sees, and `validate`. On a `Surface: yes` section or any section that changed a file under the pin's `[[schedule.conditional]]` design paths (whatever `Surface` says), read `.agents/rules/design-contract.md` (or `.claude/rules/design-contract.md`, else `AGENTS.md`), run both checks it names (static lint and rendered check) before committing, and quote both outputs in the commit body. Never the whole suite. Quote exit codes and pass, fail and skip counts. A red test of the feature blocks the stamp.
 
 ## 4. Review
 
