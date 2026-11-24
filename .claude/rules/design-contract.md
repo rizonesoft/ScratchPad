@@ -18,4 +18,4 @@ trigger: always_on
 - Run `python scripts/design-lint.py` (`theme-only` mode, `.conclave/design-lint.json`, enforced by `tools/githooks/pre-commit`).
 
 ## Rendered check
-- Run `dotnet test --project tests/UI` (`tests/UI/GoldenComparisonTests.cs`) to compare built-app captures against baselines, and `pwsh tools/capture-readme.ps1` for README captures.
+- Run `dotnet test tests/UI` (`tests/UI/GoldenComparisonTests.cs`) to compare built-app captures against baselines, and `pwsh tools/capture-readme.ps1` for README captures.
