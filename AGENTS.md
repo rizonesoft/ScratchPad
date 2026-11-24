@@ -101,3 +101,5 @@ Use trunk-based `main` for routine work and concise imperative commits. Respect 
 ## Credentials
 
 Credentials never enter tracked files, arguments, logs, or handoff prose. Agent auth uses the platform credential store; protocol test suites needing API keys are marked and skipped honestly until keys exist.
+
+- **Design contract rule:** always read `.agents/rules/design-contract.md` (mirrored at `.claude/rules/design-contract.md`) before UI edits, and run `python scripts/design-lint.py` before committing.
