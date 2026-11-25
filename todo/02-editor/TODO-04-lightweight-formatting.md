@@ -139,8 +139,11 @@ Why this section exists: tables are the newest formatting surface. Both entry pa
 
 ## 5. Formatting Toggle and Plain-Text Safety
 
-
-**Surface:** no
+**Surface:** yes
+**Fidelity:** `docs/design-contract.md` and captured Notepad formatting toggle plus disable confirmation dialog (`SettingsCardFormatting` in `SettingsPage.xaml`)
+**Job:** let the user enable or disable lightweight formatting, hide the formatting toolbar when off, and confirm disabling via the native dialog
+**Treatment:** native WinUI 3 settings toggle card and confirmation `ContentDialog` using theme resources, hiding the formatting toolbar cleanly when off
+**Chrome:** `SettingsCardFormatting` toggle on `SettingsPage.xaml` and standard WinUI 3 confirmation dialog
 
 Why this section exists: formatting is optional in Notepad, and plain text must stay plain. The toggle and the safety net live here.
 

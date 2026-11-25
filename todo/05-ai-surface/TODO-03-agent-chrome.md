@@ -174,8 +174,11 @@ Why this section exists: agent work costs tokens. The session shows its usage wh
 
 ## 6. AI Settings Group
 
-
-**Surface:** no
+**Surface:** yes
+**Fidelity:** `docs/design-contract.md` and `D01 T02 §3` Settings card pattern (WinUI 3 native settings cards using theme resources)
+**Job:** let the user configure the default agent, toggle AI master and usage displays, and open the grants viewer from Settings
+**Treatment:** native WinUI 3 settings cards matching the existing SettingsPage groups with live persistence and master-toggle visibility
+**Chrome:** standard WinUI 3 `SettingsPage` group and card controls linking to `D05 T02 §10`
 
 Why this section exists: the default agent, the AI master toggle, the usage toggle, and the grants entry have no settings owner; the Settings page carries the stock groups only (groom 2026-09-23). -> XREF: D05 T02 §6 (the Writing tools master toggle), D05 T02 §10 (the grants viewer entry).
 

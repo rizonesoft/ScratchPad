@@ -28,7 +28,7 @@ File only work with an observable reason: a user-visible gap, a wrong result a t
 
 ## 3. Born complete
 
-A new section carries what `todo/README.md` Section anatomy requires: context paragraph, checklist ending in `Commit:`, a falsifiable `Test checkpoint:`, the UI blocks on surface work, `Needs:`/`Requires:` when they apply, and a row with real `Depends On` edges (`--` only when it truly stands alone). Every section must be buildable with zero conversation context.
+A new section carries what `todo/README.md` Section anatomy requires: context paragraph, `**Surface:** yes` or `**Surface:** no` (with `**Fidelity:**`, `**Job:**`, `**Treatment:**`, and `**Chrome:**` required when `Surface: yes`), checklist ending in `Commit:`, a falsifiable `Test checkpoint:`, `Needs:`/`Requires:` when they apply, and a row with real `Depends On` edges (`--` only when it truly stands alone). Every section must be buildable with zero conversation context.
 
 ## 4. Wire and verify
 
