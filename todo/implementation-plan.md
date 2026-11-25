@@ -2,7 +2,7 @@
 
 The order to run every section in, from today to a signed release.
 
-> **Progress:** **160 of 305 sections complete (52%).** Derived from the Implementation Order tables by `python3 scripts/todo-graph.py plan --sync` -- never edited by hand.
+> **Progress:** **160 of 306 sections complete (52%).** Derived from the Implementation Order tables by `python3 scripts/todo-graph.py plan --sync` -- never edited by hand.
 >
 > **Plan/graph parity.** Every numbered TODO section, open or shipped, appears in exactly one phase table row. `plan --check` enforces missing, unknown, duplicate, and status parity. Read live totals from the generated Progress line above and `python3 scripts/todo-graph.py query stats`; never repeat a fixed denominator in prose.
 
@@ -40,15 +40,15 @@ The finished system is **Windows 11 Notepad, exact, with AI tools inside**: ever
 
 Each clause already has an owner, and this table is where to look when asking "is aim X actually covered":
 
-| Aim                            | Owned by                                                                                     |
-| ------------------------------ | -------------------------------------------------------------------------------------------- |
-| Notepad behavior, own identity | `docs/design-contract.md` · `D00 T02 §3` (captures, a behavior reference) · `D06 T01 §3`     |
-| Every control functional       | Surface-completeness rule in `todo/README.md` · `D01 T02 §6` (menu audit)                    |
-| Automatic and complete testing | `D00 T02` (backbone) · `D06 T01` (strategy) · `D06 T02` (conformance)                        |
-| ACP client correctness         | `D03 T01` (transport/lifecycle) · `D03 T02` (client methods) · `D06 T02` (conformance)       |
-| Consent-gated agent actions    | `D03 T02 §1` (deny-by-default) · `D05 T02 §1` (prompt surface) · `D03 T02 §5` (audit)        |
-| Reviewed, undoable agent edits | `D05 T02 §3` (diff review) · `D05 T02 §4` (apply through undo)                               |
-| Shippable releases             | `D07 T01` (packaging, install test, update, checklist)                                       |
+| Aim                            | Owned by                                                                                 |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Notepad behavior, own identity | `docs/design-contract.md` · `D00 T02 §3` (captures, a behavior reference) · `D06 T01 §3` |
+| Every control functional       | Surface-completeness rule in `todo/README.md` · `D01 T02 §6` (menu audit)                |
+| Automatic and complete testing | `D00 T02` (backbone) · `D06 T01` (strategy) · `D06 T02` (conformance)                    |
+| ACP client correctness         | `D03 T01` (transport/lifecycle) · `D03 T02` (client methods) · `D06 T02` (conformance)   |
+| Consent-gated agent actions    | `D03 T02 §1` (deny-by-default) · `D05 T02 §1` (prompt surface) · `D03 T02 §5` (audit)    |
+| Reviewed, undoable agent edits | `D05 T02 §3` (diff review) · `D05 T02 §4` (apply through undo)                           |
+| Shippable releases             | `D07 T01` (packaging, install test, update, checklist)                                   |
 
 ---
 
@@ -98,6 +98,7 @@ The app is C# and WinUI 3 on .NET: neutral libraries build and test anywhere wit
 | [x] | `D00 T01 §11` | Quote-end lookahead removal                     |   4   |
 | [x] | `D00 T01 §12` | Repo-managed git hooks gating TODO edits        |   3   |
 | [x] | `D00 T01 §13` | Environment-gated ready queries                 |   6   |
+| [ ] | `D00 T11 §3`  | Stamp and validate gate replaying pin lenses    |   4   |
 | [x] | `D00 T01 §14` | Plan reviews with a second-family reviewer      |   6   |
 | [x] | `D00 T01 §15` | First plan-review residuals                     |  11   |
 | [x] | `D00 T01 §16` | Second plan-review residuals                    |  16   |
