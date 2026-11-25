@@ -57,6 +57,8 @@ track: W0
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; the nightly run this section operates no longer exists, and the operator starts the foreground legs by hand at phase close).
 
+**Surface:** no
+
 Why this section exists: Windows delivers a globally registered hotkey to its registrant before any window sees it, so a chord test whose chord another app holds cannot pass and, worse, drives that app. On 2026-09-24 Ctrl+Shift+E and Ctrl+Shift+L were held (RegisterHotKey error 1409) and TickTick opened during the interactive leg while `ChordCtrlShiftEOpensTemplates` and `ChordCtrlShiftLOpensLock` failed. The fix detects and skips with a named reason; it must never close, kill, or reconfigure a user app, and it must not weaken the D00 T02 §8 fence-with-proof rule: a blocked chord owes its proof as night debt, it is not waived. Default taken: the probe is register-then-unregister on a hidden message window; cost of changing it is a per-app hotkey registry, which Windows does not expose. -> SOURCE: plan-review-D00-T02-s21-2026-09-24-d00t09s1 D00-T02-S21-PR9 D00-T02-S21-PR10 D00-T02-S21-PR11 D00-T02-S21-PR12 D00-T02-S21-PR13 (probe policy, preflight gap, input forms, privacy, and debt dedupe from the D00 T02 §21 plan review).
 
 **Needs:** Windows host (build/test)
@@ -93,6 +95,8 @@ Why this section exists: Windows delivers a globally registered hotkey to its re
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; the nightly run this section operates no longer exists, and the operator starts the foreground legs by hand at phase close).
 
+**Surface:** no
+
 Why this section exists: the run has no brakes. The operator needs to pause, resume, stop, skip tonight, and disable the nightly without killing processes by hand or editing the scheduled task. One control channel keeps every front end (CLI here, toast §4, tray §5, skill §6) honest: they all write the same request and read the same state. Stopping must still publish a report: a stop is an operator outcome, not a crash, so the supervisor must not tombstone it. Default taken: the channel is a JSON state file plus a named event under `build/nightly/control/`; cost of changing it is a named-pipe server, which needs a live listener the run does not otherwise have.
 
 **Needs:** Windows host (build/test)
@@ -112,6 +116,8 @@ Why this section exists: the run has no brakes. The operator needs to pause, res
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; the nightly run this section operates no longer exists, and the operator starts the foreground legs by hand at phase close).
 
+**Surface:** no
+
 Why this section exists: the operator decided (2026-09-24) that when they come back to the PC mid-run the nightly must get out of the way: no more keystrokes, no focus stealing, no windows popping. The run already knows about a locked box (`Get-WorkstationLocked`) but not about a present operator. Presence is read from `GetLastInputInfo`, filtered so the run's own synthetic input does not count as the operator. Operator decision 2026-09-24: 10 minutes (600 s) of quiet resumes, long enough to cover a coffee break without resuming under the operator; cost of changing it is one setting.
 
 **Needs:** Windows host (build/test)
@@ -130,6 +136,8 @@ Why this section exists: the operator decided (2026-09-24) that when they come b
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; the nightly run this section operates no longer exists, and the operator starts the foreground legs by hand at phase close).
 
+**Surface:** no
+
 Why this section exists: the operator wants to control the run from the notification it already sends. Today `Send-NightlyToast` posts text only. A start toast with Pause, Stop, and Skip tonight buttons (and a paused toast with Resume) lets the operator act without a terminal. Toast buttons on a PowerShell-posted toast activate through a protocol handler, so this section registers a per-user `scratchpad-nightly:` protocol that calls `tools/nightly-ctl.ps1`. It must not fork D00 T02 §24's delivery path.
 
 **Needs:** Windows host (build/test)
@@ -144,6 +152,8 @@ Why this section exists: the operator wants to control the run from the notifica
 ## 5. Tray Status and Control Icon
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; the nightly run this section operates no longer exists, and the operator starts the foreground legs by hand at phase close).
+
+**Surface:** no
 
 Why this section exists: the operator wants a glanceable signal that the nightly is live plus one-click control. A tray icon shows state (running, paused, stopped) with the current leg and test as its tooltip, and a menu for Pause/Resume, Stop, Skip tonight, Open report, and Open status. It is a thin front end over the §2 channel and reads the §3 presence state; it holds no run logic.
 
@@ -161,6 +171,8 @@ Why this section exists: the operator wants a glanceable signal that the nightly
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; the nightly run this section operates no longer exists, and the operator starts the foreground legs by hand at phase close).
 
+**Surface:** no
+
 Why this section exists: the operator wants to say "pause the nightly" or "what did last night find" inside a Claude Code session. A `/nightly` skill wraps `tools/nightly-ctl.ps1` and reads the latest morning report plus triage, so the session never guesses at run state.
 
 - [ ] ~~`.claude/skills/nightly/SKILL.md` documents verbs (status, pause, resume, stop, skip-tonight, disable, enable, report) mapped to `tools/nightly-ctl.ps1` and the latest `build/nightly/morning-<day>.md`, with bounded output per the output-discipline rule. Done when: the skill lists in the session and each verb names its command.~~ Moved 2026-10-14 to docs/testing.md.
@@ -173,6 +185,8 @@ Why this section exists: the operator wants to say "pause the nightly" or "what 
 ## 7. Adaptive Run Planning
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; the nightly run this section operates no longer exists, and the operator starts the foreground legs by hand at phase close).
+
+**Surface:** no
 
 Why this section exists: every night runs the same full script regardless of what changed, so an unchanged tree burns four hours re-proving the same reds, a one-off flake reads as a regression, and soak keeps hammering a deterministic failure. The run should plan: what changed since the last green, what is owed, what failed last time, and what the environment preflight (§1) says it cannot prove tonight. The plan is written before any leg runs so the report can say what was chosen and why. It must not silently reduce coverage: anything the plan leaves out is either proven unchanged or staged as owed.
 
@@ -190,6 +204,8 @@ Why this section exists: every night runs the same full script regardless of wha
 ## 8. Claude Triage in the Morning Report
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; the nightly run this section operates no longer exists, and the operator starts the foreground legs by hand at phase close).
+
+**Surface:** no
 
 Why this section exists: the morning report lists counts and staged stubs, and the operator still has to read trx files to learn what happened. At the end of the run, headless Claude reads the run's results, the plan, the preflight, captures, and the last several nights' results, and writes a triage block: per failure, its class (environment, regression, flake, infrastructure), what changed since it last passed, a diagnosis, and the next action (fix owner, rebind, quarantine, rerun). Claude reviews here as an analyst, not a writer of the repo: it edits nothing but the report block and never commits. When Claude is unavailable or times out, a deterministic triage from §7's classifications stands in, so the report never waits on it.
 

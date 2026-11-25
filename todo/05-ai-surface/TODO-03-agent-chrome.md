@@ -51,6 +51,9 @@ track: A3
 
 ## 1. Agent Status Bar
 
+
+**Surface:** yes
+
 Why this section exists: the status bar is the persistent one-click surface for everything agent-related. Without it the agent features are reachable only to users who memorized them.
 
 **Fidelity:** new build, no baseline; judged against `docs/ai-panel-contract.md` only.
@@ -75,6 +78,9 @@ Why this section exists: the status bar is the persistent one-click surface for 
 
 ## 2. Per-Tab Pane with Document Context
 
+
+**Surface:** yes
+
 Why this section exists: each tab is its own document, so each tab gets its own agent context. The agent sees the open document without copy-paste.
 
 **Fidelity:** new build, no baseline; judged against `docs/ai-panel-contract.md`.
@@ -94,6 +100,9 @@ Why this section exists: each tab is its own document, so each tab gets its own 
 **Test checkpoint:** Binding, context-content, isolation, and unsaved-context tests green against scripted sessions. Cheaper substitute that fails: context that works only for saved files.
 
 ## 3. Slash Commands
+
+
+**Surface:** yes
 
 Why this section exists: the common actions (new session, clear, stop, model pick) must work without leaving the keyboard. The command set is defined in the design contract.
 
@@ -118,6 +127,9 @@ Why this section exists: the common actions (new session, clear, stop, model pic
 
 ## 4. Agent Management Panel
 
+
+**Surface:** yes
+
 Why this section exists: users run long tasks and return to them. The management panel shows active agents, their states, and past sessions in one place.
 
 **Fidelity:** new build, no baseline; judged against `docs/ai-panel-contract.md`.
@@ -137,6 +149,9 @@ Why this section exists: users run long tasks and return to them. The management
 **Test checkpoint:** List, resume, and check-without-disturb driven. Cheaper substitute that fails: management that shows sessions but resumes the wrong one.
 
 ## 5. Token Usage Display
+
+
+**Surface:** yes
 
 Why this section exists: agent work costs tokens. The session shows its usage where the user works, toggleable, honest about what the agent reports.
 
@@ -158,6 +173,9 @@ Why this section exists: agent work costs tokens. The session shows its usage wh
 **Test checkpoint:** Update, absence-honesty, and toggle tests green. Cheaper substitute that fails: a hardcoded zero.
 
 ## 6. AI Settings Group
+
+
+**Surface:** no
 
 Why this section exists: the default agent, the AI master toggle, the usage toggle, and the grants entry have no settings owner; the Settings page carries the stock groups only (groom 2026-09-23). -> XREF: D05 T02 §6 (the Writing tools master toggle), D05 T02 §10 (the grants viewer entry).
 

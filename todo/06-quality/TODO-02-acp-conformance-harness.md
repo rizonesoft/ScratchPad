@@ -43,6 +43,9 @@ track: Q1
 
 ## 1. Scripted Agent Library
 
+
+**Surface:** no
+
 Why this section exists: one loopback is not coverage. The library scripts every method, notification, and fault the protocol defines.
 
 **Groomed 2026-09-23:** Path corrected: script data already lives in `tests/Protocol/Scripts/prompt-turn.json` (copied through Protocol.csproj:25); extend `tests/Protocol/Scripts/` rather than adding `tests/Fixtures/AcpScripts/`.
@@ -58,6 +61,9 @@ Why this section exists: one loopback is not coverage. The library scripts every
 
 ## 2. Schema Pin and Drift Detection
 
+
+**Surface:** no
+
 Why this section exists: the protocol moves. The pin names what we conform to; drift detection notices when it moves.
 
 - [ ] The ACP schema revision is pinned with its source and date in `tests/Fixtures/acp-schema/`. Done when: the pin is recorded.
@@ -69,6 +75,9 @@ Why this section exists: the protocol moves. The pin names what we conform to; d
 
 ## 3. Version Matrix (v1 and v2)
 
+
+**Surface:** no
+
 Why this section exists: v1 and v2 are both live surfaces. The matrix proves each peer version against each client flag state.
 
 - [ ] Scripted v1-only, v2-capable, and version-mismatched peers cover the negotiation matrix. Done when: each cell passes.
@@ -79,6 +88,9 @@ Why this section exists: v1 and v2 are both live surfaces. The matrix proves eac
 **Test checkpoint:** Negotiation matrix green in CI; future-version degradation tested. Cheaper substitute that fails: testing only the version the dev machine has.
 
 ## 4. Adapter Compatibility Schedule
+
+
+**Surface:** no
 
 Why this section exists: claimed adapters are proven on a schedule against their real binaries, with results in the compatibility record.
 

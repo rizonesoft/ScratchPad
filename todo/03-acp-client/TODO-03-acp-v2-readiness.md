@@ -41,6 +41,9 @@ track: A1
 
 ## 1. Per-Connection Version Selection
 
+
+**Surface:** no
+
 Why this section exists: one connection speaks exactly one negotiated version. Selection is per connection, never global.
 
 - [ ] `initialize` sends the latest supported version; a v1 answer selects the v1 surface for that connection. Done when: the selection matrix is tested.
@@ -51,6 +54,9 @@ Why this section exists: one connection speaks exactly one negotiated version. S
 **Test checkpoint:** Selection and coexistence matrix green. Cheaper substitute that fails: a global version switch.
 
 ## 2. v2 Lifecycle Behind Flags
+
+
+**Surface:** no
 
 Why this section exists: v2 restructures the prompt lifecycle (acceptance responses, upsert state updates). Each piece lands behind its own flag.
 
@@ -65,6 +71,9 @@ Why this section exists: v2 restructures the prompt lifecycle (acceptance respon
 **Test checkpoint:** v2 loopback turns green; upsert fixtures green; flags-off proves v1-only. Cheaper substitute that fails: v2 merged into the v1 code path.
 
 ## 3. v1 Regression Lock
+
+
+**Surface:** no
 
 Why this section exists: v2 work must never break v1 peers. The lock proves it on every run.
 

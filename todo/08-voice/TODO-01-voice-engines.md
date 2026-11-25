@@ -50,6 +50,9 @@ track: V1
 
 ## 1. Kokoro TTS Embedded
 
+
+**Surface:** no
+
 Why this section exists: the voice is the product surface of read-aloud. A small offline neural voice keeps speech private, instant, and free.
 
 **Decided 2026-09-14:** Kokoro-82M (MIT, ONNX) through the ONNX Runtime NuGet package: the best small offline open voice that embeds in a desktop app. Alternative recorded: the Windows platform voice (zero dependencies, download-on-demand Natural voices, not open-source). Cost of changing voices: re-pin the model plus re-record the fixture clips; the synth API stays.
@@ -67,6 +70,9 @@ Why this section exists: the voice is the product surface of read-aloud. A small
 
 ## 2. Audio Transcode and Provisioning
 
+
+**Surface:** no
+
 Why this section exists: WAV is the engine lingua franca but MP3 is what users keep. One transcode path serves export and the transcriber's file input, and one provision flow fetches every model byte.
 
 **Needs:** Windows host (build/test)
@@ -82,6 +88,9 @@ Why this section exists: WAV is the engine lingua franca but MP3 is what users k
 
 ## 3. Whisper STT Embedded
 
+
+**Surface:** no
+
 Why this section exists: transcription is the capture engine. A local Whisper turns mic audio and audio files into text with progress and cancel, private by construction.
 
 - [ ] Whisper.net pinned via NuGet plus the pinned hashed GGML model under `resources/voices/whisper/`. Done when: the model loads offline from the pinned bytes.
@@ -93,6 +102,9 @@ Why this section exists: transcription is the capture engine. A local Whisper tu
 **Test checkpoint:** `dotnet test --filter SpeechTranscribe` green on clip, file, and cancel fixtures. Cheaper substitute that fails: server-side transcription as the only path.
 
 ## 4. Provider Interface with OpenRouter Cloud
+
+
+**Surface:** no
 
 Why this section exists: local is the default but choice beats dogma. One interface serves embedded engines and the cloud route, with the key and consent handled where they belong.
 

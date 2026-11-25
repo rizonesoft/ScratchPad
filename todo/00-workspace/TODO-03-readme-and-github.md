@@ -111,6 +111,9 @@ Why this section exists: the current README has voice but no structure a strange
 
 ## 3. Setup-Path CI Plus Reproducibility Record
 
+
+**Surface:** no
+
 Why this section exists: README instructions rot the moment nothing executes them. This section wires CI to run the §2 quick start verbatim on every push, re-verifies the pins the README claims, and records the reproducibility facts (no `.env`, lockfiles, sample data) so the first run is useful and success is recognizable. -> SOURCE: operator-readme-brief-2026-09-18-t03-s3.
 
 - [ ] `.github/workflows/readme-check.yml` runs the §2 quick start verbatim: the Windows lane on a Windows runner, the Linux neutral lane on a Linux runner, each step copied from the README with no paraphrase. Done when: the workflow file quotes the same commands the README prints, and the Linux lane passes locally before push. **Corrected 2026-09-19:** the Linux neutral lane is retired (operator decision 2026-09-19: Windows-only CI); `readme-check.yml` runs the Windows lane only.
@@ -124,6 +127,9 @@ Why this section exists: README instructions rot the moment nothing executes the
 **Test checkpoint:** the Linux lane of `readme-check.yml` runs verbatim locally with exit 0, the pin and `.env` checks pass with quoted output, and the review cites the CI run green on the SHIP push. Cheaper substitute that fails: a workflow that was pushed but never watched go green. **Corrected 2026-09-19:** the Linux lane is retired (operator decision 2026-09-19: Windows-only CI); the Windows lane runs verbatim locally with exit 0.
 
 ## 4. Premium README Presentation
+
+
+**Surface:** no
 
 Why this section exists: operator direction 2026-09-23 asks for a beautified, premium README, and §2 only lands structure: nothing owns the brand header, theme-aware imagery, visual rhythm, or keeping the page user-first while developer internals move out (groom 2026-09-23). -> XREF: D99 T01 §1 (the operator applies the social preview and About bar this section produces).
 
@@ -140,6 +146,9 @@ Why this section exists: operator direction 2026-09-23 asks for a beautified, pr
 **Test checkpoint:** the rendered README on github.com shows the brand header and matching hero in both themes, every link and image passes the §3 check, the size budget holds, and the operator taste pass is recorded. Cheaper substitute that fails: a longer README with the same layout plus more badges.
 
 ## 5. Agent Showcase Media
+
+
+**Surface:** no
 
 Why this section exists: the README's strongest claim is agents inside Notepad, and no pixel can prove it until D05 T01 §3 renders the panel; §1 item 3's agent-panel shot and a short animated demo live here so the rest of the README ships without waiting (groom 2026-09-23). -> XREF: D99 T01 §4 (the operator demo clip this media can reuse).
 

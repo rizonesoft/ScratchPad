@@ -36,6 +36,8 @@ track: CHANGEME
 
 ## 1. CHANGEME Section Title
 
+**Surface:** no
+
 CHANGEME: one paragraph of context: why this section exists and what it must not break.
 
 - [ ] CHANGEME micro-step in `backtick/path`. Done when: CHANGEME observable end state. Cheaper substitute: CHANGEME the wrong thing.
@@ -45,9 +47,15 @@ CHANGEME: one paragraph of context: why this section exists and what it must not
 
 ## 2. CHANGEME Section Title
 
+**Surface:** yes
+**Fidelity:** CHANGEME design spec or reference image in `docs/design-contract.md` / `resources/baseline/`
+**Job:** CHANGEME what the user accomplishes on this surface
+**Treatment:** CHANGEME WinUI 3 layout, theme resources, typography, and interactive states
+**Chrome:** CHANGEME controls, navigation, and frame elements
+
 CHANGEME: one paragraph of context.
 
-(UI sections also carry `**Fidelity:**`, `**Job:**`, `**Treatment:**`, and `**Chrome:**` blocks. Windows-host sections carry `**Needs:** Windows host (build/test)`.)
+(Every section carries `**Surface:** yes` or `**Surface:** no`; `Surface: yes` requires `**Fidelity:**`, `**Job:**`, `**Treatment:**`, and `**Chrome:**`. Windows-host sections carry `**Needs:** Windows host (build/test)`.)
 
 - [ ] CHANGEME micro-step in `backtick/path`. Done when: CHANGEME observable end state.
 - [ ] Commit: `"CHANGEME: one-line commit message"`

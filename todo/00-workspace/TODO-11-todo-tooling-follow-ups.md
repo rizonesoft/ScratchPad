@@ -44,6 +44,8 @@ track: W0
 
 > **Moved:** 2026-10-18 to docs/specs/2026-10-18-simplify-process-design.md (operator decision: review and nightly governance retired; this section served only that process).
 
+**Surface:** no
+
 Why this section exists: the validator accepted a cross-reference to TODO-02 section 57 in TODO-02 §33 although no section 57 exists, because the bidirectionality check only pairs sections it can find. A reference to a missing section is worse than a one-sided one: it points work at an owner that is not there. -> SOURCE: campaign-2026-09-26-d00t02s33-xref57
 
 - -> XREF: D00 T01 §55 -- continues the TODO-governance tooling that file closed at its cap.
@@ -58,6 +60,8 @@ Why this section exists: the validator accepted a cross-reference to TODO-02 sec
 ## 2. Night-Debt Governance Third Residuals
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; night-debt due dates and governance are information only, so no further governance tooling is owed).
+
+**Surface:** no
 
 Why this section exists: the D00 T02 §50 plan review returned 14 findings, all filed here with §50's round-5 finding R5-I1 (TODO-02, which holds §50, reached its 55-section cap, and night debt is TODO-graph tooling). §50 made replay ordered by effective time, contradictions ineffective, inventory, candidate, and schedule captured, the inline override governed, accepted remediation visible, writes reconciled, reassignment attributed, and evidence retained; these carry that through causal predecessors, conflict resolution, one transition contract, branch and working-tree identity, inventory migration, per-case completion, immutable schedules, durable operation identity, evidence integrity, ownership escalation, extension arithmetic, successor findings, generated invariants, and an explanation per debt. -> SOURCE: plan-review-D00-T02-s50-2026-09-26-d00t11s2 D00-T02-S50-PR1 D00-T02-S50-PR2 D00-T02-S50-PR3 D00-T02-S50-PR4 D00-T02-S50-PR5 D00-T02-S50-PR6 D00-T02-S50-PR7 D00-T02-S50-PR8 D00-T02-S50-PR9 D00-T02-S50-PR10 D00-T02-S50-PR11 D00-T02-S50-PR12 D00-T02-S50-PR13 D00-T02-S50-PR14 D00-T02-S50-R5-I1
 

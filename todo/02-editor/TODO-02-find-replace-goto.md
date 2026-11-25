@@ -47,6 +47,9 @@ track: N2
 
 ## 1. Search Engine over the Buffer
 
+
+**Surface:** no
+
 Why this section exists: the UI is thin; the engine carries the semantics. Case, whole-word, direction, wrap, and counting are settled and tested here.
 
 **Groomed 2026-09-13:** Notepad audit: the wrap scope rule and the absent direction control are now explicit.
@@ -63,6 +66,9 @@ Why this section exists: the UI is thin; the engine carries the semantics. Case,
 **Test checkpoint:** `dotnet test --filter SearchEngine` green across the option matrix and counts; mutation probe passes. Cheaper substitute that fails: search tested only through the UI with three cases.
 
 ## 2. Find Bar UI
+
+
+**Surface:** yes
 
 Why this section exists: the find bar is the surface users touch. It must place, behave, and count like Notepad's. -> SOURCE: plan-review-D00-T02-s21-2026-09-24-d02t02s2 D00-T02-S21-PR23 (find tab and focus contract from the D00 T02 §21 plan review).
 
@@ -93,6 +99,9 @@ Why this section exists: the find bar is the surface users touch. It must place,
 
 ## 3. Replace Mode
 
+
+**Surface:** yes
+
 Why this section exists: replace mutates through undo. The mode must match Notepad's replace, replace-all, and count reporting. -> SOURCE: plan-review-D00-T02-s21-2026-09-24-d02t02s3 D00-T02-S21-PR24 (replace-all edge cases from the D00 T02 §21 plan review).
 
 **Fidelity:** Notepad replace mode -- stock crops filed flat under `resources/baseline/stock/` with `-n11.2607.14.0-win25h2` names. Layout and count reporting match the capture. **Corrected 2026-09-17 (groom):** the seed dir `resources/baseline/find-bar/` never existed (same seed error as D01 T02 §§1/3/4); this section's capture-first drive files the crops per the D01 T02 §4 precedent.
@@ -116,6 +125,9 @@ Why this section exists: replace mutates through undo. The mode must match Notep
 
 
 ## 4. Go-to-Line Dialog
+
+
+**Surface:** yes
 
 Why this section exists: small surface, exact behavior. Validation, errors, and landing must match Notepad's. -> SOURCE: plan-review-D00-T02-s21-2026-09-24-d02t02s4 D00-T02-S21-PR25 (go-to wrap rule from the D00 T02 §21 plan review).
 
@@ -141,6 +153,9 @@ Why this section exists: small surface, exact behavior. Validation, errors, and 
 
 ## 5. Options Persistence and Edge Cases
 
+
+**Surface:** no
+
 Why this section exists: find options persist across sessions in Notepad, and the edge cases (huge files, huge match counts) must not hang the bar.
 
 **Groomed 2026-09-23:** Contradiction resolved toward the source: §2 says options are remembered within the session and this section says they survive relaunch; the cited source (build 17713) says only that values are remembered. Record from a live probe whether they survive relaunch; the default is session-only with no store key (cost of changing: one bool pair).
@@ -153,6 +168,9 @@ Why this section exists: find options persist across sessions in Notepad, and th
 **Test checkpoint:** Persistence driven; perf budget measured in the local run; combination fixtures green. Cheaper substitute that fails: options kept in memory only. **Corrected 2026-09-17 (groom):** was "measured in CI"; CI runs no suites since 2026-09-17.
 
 ## 6. Find Across All Open Tabs
+
+
+**Surface:** yes
 
 Why this section exists: one search, every open tab, a results list, one-click jumps.
 

@@ -49,6 +49,9 @@ depends_on: []
 
 ## 1. About Bar, Topics, and Social Preview
 
+
+**Surface:** no
+
 Why this section exists: the About bar is the repo's thirty-second pitch and the social preview is its face in every link unfurl. Both need the owner's logged-in session, and the preview needs the D00 T03 §1 hero shot committed first. -> SOURCE: operator-readme-brief-2026-09-18-t99-s1.
 
 **Manual:** operator-only -- needs the owner's logged-in browser session; agents hold no GitHub credentials by design (AGENTS.md Credentials).
@@ -80,6 +83,9 @@ Why this section exists: the About bar is the repo's thirty-second pitch and the
 
 ## 2. Branch Protection with Required Checks
 
+
+**Surface:** no
+
 Why this section exists: `main` currently accepts anything, including a force-push. The rule below needs the real check names, which only exist once the §3 CI job has run, so the first item collects them from a live Actions run rather than guessing. -> SOURCE: operator-readme-brief-2026-09-18-t99-s2.
 
 **Manual:** operator-only -- branch rules need owner admin clicks; agents hold no GitHub credentials by design (AGENTS.md Credentials).
@@ -108,6 +114,9 @@ Why this section exists: `main` currently accepts anything, including a force-pu
 
 ## 3. Cold-Reader Taste Pass
 
+
+**Surface:** no
+
 Why this section exists: the best README test is a stranger following it in a clean environment. The operator is that stranger here: every undocumented step, surprise error, and confusion becomes a filed issue, or the pass records explicitly that there were none. -> SOURCE: operator-readme-brief-2026-09-18-t99-s3.
 
 **Manual:** operator-only -- needs human taste and a human-owned clean machine; an agent grading its own README proves nothing.
@@ -131,6 +140,9 @@ Why this section exists: the best README test is a stranger following it in a cl
 **Test checkpoint:** the section on `main` names every surprise as a resolving issue URL, or carries a dated no-gaps line, and the quick start you ran is the one on `main`, not a draft. Cheaper substitute that fails: a pass run from memory instead of from the page.
 
 ## 4. Demo Clip Recorded and Embedded
+
+
+**Surface:** no
 
 Why this section exists: a playing demo beats a static screenshot for the premium feel, and recording one needs a human driving the app. The operator records a short clip with a free recorder, uploads it, and embeds it under the hero line. -> SOURCE: operator-readme-brief-2026-09-18-t99-s4.
 

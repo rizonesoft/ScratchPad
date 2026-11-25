@@ -45,6 +45,9 @@ track: N2
 
 ## 1. Spellcheck Engine over the Buffer
 
+
+**Surface:** no
+
 Why this section exists: the UI is thin; the engine carries the semantics. Language, word breaking, and suggestion ranking are settled and tested here.
 
 **Decided 2026-09-14:** Nuspell (LGPL, Hunspell-dictionary-compatible) behind the engine: the best maintained open-source spellchecker, with every locale's LibreOffice/Mozilla dictionaries reusable. Embedded via a C-ABI interop layer; corpus agreement with Notepad stays the acceptance. Alternative recorded: the Windows platform spellchecker (zero dependencies, exact-Notepad behavior, not open-source). Cost of changing engines: rewrite `src/Notepad.Core/SpellEngine.cs` plus dictionary shipping; fixtures stay.
@@ -61,6 +64,9 @@ Why this section exists: the UI is thin; the engine carries the semantics. Langu
 **Test checkpoint:** `dotnet test --filter SpellEngine` green on the corpus; perf budget measured. Cheaper substitute that fails: spellcheck that works on ten words and hangs on ten thousand.
 
 ## 2. Squiggles and Suggestions UI
+
+
+**Surface:** yes
 
 Why this section exists: the red squiggle is the surface users see. It must render, offer, and apply exactly as Notepad's.
 
@@ -85,6 +91,9 @@ Why this section exists: the red squiggle is the surface users see. It must rend
 
 ## 3. Autocorrect
 
+
+**Surface:** no
+
 Why this section exists: autocorrect changes text the user did not explicitly change, so its word list and behavior must match Notepad's, and it must be disableable.
 
 - [ ] `src/Notepad.Core/AutoCorrect.cs` applies Notepad's common-mistake corrections as the user types. Done when: the correction fixtures pass.
@@ -95,6 +104,9 @@ Why this section exists: autocorrect changes text the user did not explicitly ch
 **Test checkpoint:** Correction, undo, and no-fight fixtures green. Cheaper substitute that fails: autocorrect with no off switch.
 
 ## 4. Global and Per-File-Type Toggles
+
+
+**Surface:** yes
 
 Why this section exists: Notepad lets users disable spelling globally or per file type. The toggles live in the settings store with the editor as consumer.
 

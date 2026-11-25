@@ -62,6 +62,9 @@ track: N2
 
 ## 1. Hosting Contract with the Shell
 
+
+**Surface:** no
+
 Why this section exists: the shell and the surface evolve separately, so their boundary is a contract settled once, in writing, before either side leans on it.
 
 - [ ] `src/Notepad.Core/IEditorSurface.cs` defines the interface: set/get text, caret, selection, dirty events, undo/redo, find hooks. Done when: the shell compiles against the interface alone.
@@ -74,6 +77,9 @@ Why this section exists: the shell and the surface evolve separately, so their b
 **Test checkpoint:** Shell tests green against the placeholder; an interface-conformance test fails if any method is unimplemented. Cheaper substitute that fails: the shell reaching into surface internals.
 
 ## 2. Text Buffer and Caret Model
+
+
+**Surface:** no
 
 Why this section exists: the buffer is the source of truth for every character. Correctness here is correctness everywhere.
 
@@ -93,6 +99,9 @@ Why this section exists: the buffer is the source of truth for every character. 
 **Test checkpoint:** `dotnet test --filter TextBuffer` green across movement, selection, and edge-case fixtures. Cheaper substitute that fails: caret math that works on ASCII and breaks on real text.
 
 ## 3. Rendering, Selection, Clipboard
+
+
+**Surface:** yes
 
 Why this section exists: the surface must look and select like Notepad, and the clipboard must round-trip through the platform. -> SOURCE: plan-review-D00-T02-s21-2026-09-24-d02t01s3 D00-T02-S21-PR20 (clipboard format precedence from the D00 T02 §21 plan review).
 
@@ -127,6 +136,9 @@ Why this section exists: the surface must look and select like Notepad, and the 
 
 ## 4. Undo and Redo
 
+
+**Surface:** no
+
 Why this section exists: undo is the user's memory. Its grouping and limits must match Notepad's, or trust in the surface breaks. -> SOURCE: plan-review-D00-T02-s21-2026-09-24-d02t01s4 D00-T02-S21-PR21 (redo binding from the D00 T02 §21 plan review).
 
 - [ ] `src/Notepad.Core/UndoStack.cs` groups edits as Notepad groups them (typing bursts, single operations). Done when: the grouping fixtures pass. **Recorded 2026-09-16:** D01 T02 §1 ships Edit > Undo disabled (stock has no Redo item); this section enables Undo through the `MenuCommands` registry and drives it on landing.
@@ -143,6 +155,9 @@ Why this section exists: undo is the user's memory. Its grouping and limits must
 
 
 ## 5. Zoom and Word Wrap
+
+
+**Surface:** yes
 
 Why this section exists: zoom and wrap are small, visible, and easy to get subtly wrong. Match Notepad exactly, including persistence. -> SOURCE: plan-review-D00-T02-s21-2026-09-24-d02t01s5 D00-T02-S21-PR22 D00-T02-S21-PR25 (zoom persistence and wrap rule from the D00 T02 §21 plan review).
 
@@ -183,6 +198,9 @@ Why this section exists: zoom and wrap are small, visible, and easy to get subtl
 
 ## 6. Context Menu and Mouse Behaviors
 
+
+**Surface:** yes
+
 Why this section exists: right-click is a surface too. The context menu must carry Notepad's items in Notepad's order, all working.
 
 **Fidelity:** Notepad editor context menu -- stock crops filed flat under `resources/baseline/stock/` with `-n11.2607.14.0-win25h2` names. Items, order, separators, and enablement match. **Corrected 2026-09-17 (groom):** the seed dir `resources/baseline/editor-context/` never existed (same seed error as D01 T02 §§1/3/4); this section's capture-first drive files the crops per the D01 T02 §4 precedent.
@@ -207,6 +225,9 @@ Why this section exists: right-click is a surface too. The context menu must car
 
 ## 7. Large-File Behavior and Budget
 
+
+**Surface:** no
+
 Why this section exists: Notepad opens big files without dying. Our surface commits to a budget and degrades honestly past it.
 
 - [ ] `docs/large-file-budget.md` records the size budget and the expected behavior at and past it (measured, not guessed). Done when: the numbers come from runs.
@@ -218,6 +239,9 @@ Why this section exists: Notepad opens big files without dying. Our surface comm
 **Test checkpoint:** Perf tests measure latency and memory in the local run; degradation driven. Cheaper substitute that fails: a budget nobody measures.
 
 ## 8. Selection Utilities: Case, Sort, Dedupe
+
+
+**Surface:** yes
 
 Why this section exists: selections get reshaped constantly: case fixed, lines sorted, duplicates dropped. Each transform lands as one undo unit.
 
@@ -244,6 +268,9 @@ Why this section exists: selections get reshaped constantly: case fixed, lines s
 
 ## 9. Synonym Picker
 
+
+**Surface:** yes
+
 Why this section exists: the current word, better options, one click, one undo unit, no network.
 
 **Fidelity:** new build, no baseline (stock Notepad suggests nothing).
@@ -266,6 +293,9 @@ Why this section exists: the current word, better options, one click, one undo u
 
 ## 10. Readability Heatmap
 
+
+**Surface:** yes
+
 Why this section exists: long sentences shade darker so dense paragraphs show at a glance.
 
 **Fidelity:** new build, no baseline (stock Notepad shades nothing).
@@ -286,6 +316,9 @@ Why this section exists: long sentences shade darker so dense paragraphs show at
 **Test checkpoint:** shading, command, and display-only are all driven in the room. Cheaper substitute that fails: heat that edits.
 
 ## 11. Text Utilities: Format, Encode, Normalize, Slugify, Inspect, Tables
+
+
+**Surface:** yes
 
 Why this section exists: the TextFX drawer: six small tools on the selection or caret, each one undo unit where it edits.
 
@@ -315,6 +348,9 @@ Why this section exists: the TextFX drawer: six small tools on the selection or 
 
 ## 12. Bookmarked Lines
 
+
+**Surface:** yes
+
 Why this section exists: marked lines with next/previous jumps that persist per file, gutter-free.
 
 **Fidelity:** new build, no baseline (stock Notepad marks nothing).
@@ -338,6 +374,9 @@ Why this section exists: marked lines with next/previous jumps that persist per 
 
 ## 13. Column Selection
 
+
+**Surface:** yes
+
 Why this section exists: Alt+drag selects a rectangle for tabular text. Columns cut, copy, paste, and type as one.
 
 **Fidelity:** new build, no baseline (stock Notepad selects no columns).
@@ -359,6 +398,9 @@ Why this section exists: Alt+drag selects a rectangle for tabular text. Columns 
 **Test checkpoint:** rectangle, per-line edits, padding, and undo grouping are all driven in the room. Cheaper substitute that fails: columns that flatten.
 
 ## 14. Smart Paste
+
+
+**Surface:** yes
 
 Why this section exists: a pasted URL becomes a titled link, pasted code becomes a fenced block, plain text stays plain. Uncertainty always resolves to plain.
 
@@ -382,6 +424,9 @@ Why this section exists: a pasted URL becomes a titled link, pasted code becomes
 **Test checkpoint:** link, fetch fallback, fence, and fail-plain are all driven in the room. Cheaper substitute that fails: paste that rewrites what you copied.
 
 ## 15. Clickable URLs
+
+
+**Surface:** yes
 
 Why this section exists: URLs in the text are interactive: detected, styled, hoverable, and opened on Ctrl+click. Plain click still places the caret.
 
@@ -408,6 +453,9 @@ Why this section exists: URLs in the text are interactive: detected, styled, hov
 
 ## 16. Split View
 
+
+**Surface:** yes
+
 Why this section exists: writers compare passages and work two notes at once. Stock Notepad shows one pane, so this is beyond parity: two fully live panes in one window. Moved here from D01 T01 §12 by phase-1 run 2 (cycle repair: split needs live views).
 
 **Fidelity:** new build, no baseline (stock Notepad shows one pane).
@@ -431,6 +479,9 @@ Why this section exists: writers compare passages and work two notes at once. St
 
 ## 17. Distraction-Free Focus Mode
 
+
+**Surface:** yes
+
 Why this section exists: chrome fades, the current paragraph stays lit, exit restores exactly. Moved here from D01 T01 §15 by phase-1 run 2 (cycle repair: paragraph emphasis needs the rendered surface).
 
 **Fidelity:** new build, no baseline (stock Notepad has no focus mode).
@@ -451,6 +502,9 @@ Why this section exists: chrome fades, the current paragraph stays lit, exit res
 **Test checkpoint:** entry, emphasis, and exact restore are all driven in the room. Cheaper substitute that fails: a mode that strands the user.
 
 ## 18. Copy as Markdown, HTML, Plain Text
+
+
+**Surface:** yes
 
 Why this section exists: copy-as puts Markdown, HTML, or plain text on the clipboard from any view. Split from D01 T01 §18 by phase-1 run 2 (cycle repair: conversion needs buffer content; export stays there, copy-as lives here).
 
@@ -474,6 +528,9 @@ Why this section exists: copy-as puts Markdown, HTML, or plain text on the clipb
 **Test checkpoint:** copy, menu, and formats are all driven in the room. Cheaper substitute that fails: HTML that drops structure.
 
 ## 19. Side-by-Side Tab Diff
+
+
+**Surface:** yes
 
 Why this section exists: two tabs, side by side, word-level change marks. Review lives in the app, paired with the D02 T01 §16 split. Moved here from D01 T01 §23 by phase-1 run 2 (cycle repair: diff needs buffer content).
 

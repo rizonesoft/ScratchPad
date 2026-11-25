@@ -44,6 +44,9 @@ track: A2
 
 ## 1. Agent Detection with Versions
 
+
+**Surface:** no
+
 Why this section exists: "no agents found" must mean none are installed, not that detection looked in the wrong place.
 
 - [ ] `src/Notepad.Agents/AgentDetector.cs` finds `codex-acp` and `claude-agent-acp` on PATH and in their documented install locations. Done when: the detection matrix passes on fixtures.
@@ -56,6 +59,9 @@ Why this section exists: "no agents found" must mean none are installed, not tha
 
 ## 2. Spawn over the Stdio Transport
 
+
+**Surface:** no
+
 Why this section exists: spawning is the D03 transport's job; this section is the policy around it (which binary, which args, which environment).
 
 - [ ] Spawning uses the `D03 T01 §2` transport with the agent's documented args and a clean environment. Done when: the loopback spawns through this path in tests.
@@ -67,6 +73,9 @@ Why this section exists: spawning is the D03 transport's job; this section is th
 
 ## 3. Launch Health Checks
 
+
+**Surface:** no
+
 Why this section exists: a spawned agent that cannot handshake is not launched. Health checks run before the agent is offered to the user.
 
 - [ ] Health checks run `initialize` with a committed timeout and verify the version and capabilities. Done when: the check matrix passes.
@@ -77,6 +86,9 @@ Why this section exists: a spawned agent that cannot handshake is not launched. 
 **Test checkpoint:** Healthy, unhealthy, and recovered agents all behave in tests. Cheaper substitute that fails: offering the agent the moment the process exists.
 
 ## 4. Missing-Agent Guidance
+
+
+**Surface:** no
 
 Why this section exists: most users will have no agent installed. Guidance turns that into a five-minute setup, not a dead end.
 
@@ -90,6 +102,9 @@ Why this section exists: most users will have no agent installed. Guidance turns
 **Test checkpoint:** Guidance accuracy proven on a clean VM; install-to-detected flow tested. Cheaper substitute that fails: "agent not found" with no next step.
 
 ## 5. Adapter Compatibility Record
+
+
+**Surface:** no
 
 Why this section exists: adapters move independently of us. The record pins what we tested against so drift is visible.
 

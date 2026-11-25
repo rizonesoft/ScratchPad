@@ -50,6 +50,9 @@ track: Q1
 
 ## 1. Strategy Doc with Layers and Bars
 
+
+**Surface:** no
+
 Why this section exists: "automatic and complete" without a written definition is a slogan. The doc makes it a bar with owners.
 
 **Groomed 2026-09-23:** Done-when corrected: the Linux bar is retired (the correction on the same item), so item 4 is done when `dotnet test src/Notepad.Neutral.slnf` is green on Windows with the WindowsPath rule stated.
@@ -64,6 +67,9 @@ Why this section exists: "automatic and complete" without a written definition i
 
 ## 2. Coverage Floors Enforced in CI
 
+
+**Surface:** no
+
 Why this section exists: floors that CI does not enforce are wishes. Measure per layer, fail below the floor.
 
 - [ ] Coverage is measured per layer with the tooling recorded in the strategy doc. Done when: a coverage report exists for every layer.
@@ -75,6 +81,9 @@ Why this section exists: floors that CI does not enforce are wishes. Measure per
 **Test checkpoint:** Probe test deletion fails CI; floors documented; markings reasoned. Cheaper substitute that fails: one global percentage that hides an untested layer.
 
 ## 3. Notepad Parity UI Suites
+
+
+**Surface:** no
 
 Why this section exists: the clone claim is proven surface by surface, automatically, on every run.
 
@@ -96,6 +105,9 @@ Why this section exists: the clone claim is proven surface by surface, automatic
 
 ## 4. AI Surface UI Suites
 
+
+**Surface:** no
+
 Why this section exists: the AI panel, prompts, diffs, and elicitations are driven automatically against scripted agents, not clicked by hand.
 
 - [ ] `tests/UI/AiPanel/` drives the panel, prompts, tool display, diff review, apply, and elicitation against the loopback. Done when: each flow passes.
@@ -107,6 +119,9 @@ Why this section exists: the AI panel, prompts, diffs, and elicitations are driv
 
 ## 5. Perf Budgets Enforced in CI
 
+
+**Surface:** no
+
 Why this section exists: budgets nobody measures are decorations. The perf tests from every domain run here as one enforced gate.
 
 - [ ] `tests/Perf/` collects the latency, memory, and responsiveness budgets from all domains. Done when: every committed budget has a test.
@@ -117,6 +132,9 @@ Why this section exists: budgets nobody measures are decorations. The perf tests
 **Test checkpoint:** Budgets measured in CI; probe breach fails. Cheaper substitute that fails: perf tested on the dev machine before release.
 
 ## 6. Flake Policy and Quarantine Operation
+
+
+**Surface:** no
 
 Why this section exists: the quarantine procedure from `D00 T02 §5` needs an operator: triage cadence, fix windows, and escalation. Mass-failure runs need the same operator with a different verdict: a runner incident, not N test quarantines.
 
@@ -136,6 +154,8 @@ Why this section exists: the quarantine procedure from `D00 T02 §5` needs an op
 
 > **Moved:** 2026-11-17 to docs/design-contract.md (operator decision: the design is accepted and visual tests are cut to three surface goldens; no popup or dialog goldens are wanted, so there is no capture set left to make deterministic).
 
+**Surface:** no
+
 Why this section exists: the 2026-10-14 parity work (`docs/parity-review.md`) added focus-free goldens for every Notepad reference surface (`tests/UI/ParityGoldenTests.cs`, `UiCapture.CaptureState` with popup composition), and three back-to-back runs showed that menus, submenus, and in-window dialogs do not hold still: the keyboard focus ring on the first menu item or the default button appears in some runs and not others, and menu row height switches between about 33 and 41 px. Both follow WinUI's ambient input mode at the moment the flyout or dialog opens, not anything the test sets, so those twelve surfaces stay review captures under `docs/parity-review/` instead of goldens. The same review could not tell from an inactive, off-screen capture whether our light-theme menu really lacks stock's brighter background and border (ours sampled flat 249, stock 252 with a border). -> SOURCE: parity-review-2026-10-14-golden-stability.
 
 **Fidelity:** no page of its own; the test harness that captures the menu and dialog surfaces named in `docs/parity-review.md`.
@@ -152,6 +172,9 @@ Why this section exists: the 2026-10-14 parity work (`docs/parity-review.md`) ad
 **Test checkpoint:** three consecutive `dotnet test tests/UI --filter "Visual=Golden|FullyQualifiedName~GoldenInventoryTests" -e SCRATCHPAD_BACKGROUND=1` runs green with the twelve new goldens. Cheaper substitute that fails: raising the golden tolerance until the focus ring and row height stop failing.
 
 ## 8. UI Tests Use a Throwaway Data Folder
+
+
+**Surface:** no
 
 Why this section exists: UI tests read and write the operator's real ScratchPad data. `AppDataDir.Root` is always `%LOCALAPPDATA%\ScratchPad` (`src/Notepad.Core/AppDataDir.cs`) with no override; `UiLaunch.SeedSettings` saves `settings.json` and deletes `session.json`, `UiCapture.CaptureInner` does the same, and some tests delete `settings.json` through a path built from `Environment.SpecialFolder.LocalApplicationData` (for example `SessionRestoreTests.cs`). Since 2026-10-14 every section gate runs the golden set (`Visual=Golden`), so every gate overwrites the operator's settings and deletes their saved session, unsaved tab content included. Operator decision 2026-10-14: the operator uses ScratchPad on the dev box for real notes, so tests must never touch that profile. -> SOURCE: operator-decision-2026-10-14-test-profile.
 

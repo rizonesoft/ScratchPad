@@ -56,6 +56,8 @@ track: A1
 
 > **Started:** 2026-09-14T23:12:00Z
 
+**Surface:** no
+
 Why this section exists: every byte on the wire goes through this layer. Correct framing and schema validation here is correctness everywhere.
 
 **Decided 2026-09-14:** "the ACP schema" at this layer means the JSON-RPC 2.0 envelope plus the ACP framing rules from [transports](https://agentclientprotocol.com/protocol/v1/transports) (single message per line, no batches, no embedded newlines, UTF-8); per-method params/result shapes validate in §§3-5 where the methods land, since this layer cannot validate methods it does not know. Tests need no loopback: the codec and the correlation registry are pure and prove themselves in-process. D03 tests live in `tests/Protocol/` with a new `ProjectReference` to `src/Notepad.Acp/`.
@@ -70,6 +72,9 @@ Why this section exists: every byte on the wire goes through this layer. Correct
 
 ## 2. Stdio Subprocess Transport
 
+
+**Surface:** no
+
 Why this section exists: stdio is the required ACP transport. The client launches the agent, owns its pipes, and must never write a non-message byte.
 
 - [ ] `src/Notepad.Acp/StdioTransport.cs` spawns a child process with piped stdin/stdout/stderr. Done when: the loopback fixture spawns and shakes hands.
@@ -81,6 +86,9 @@ Why this section exists: stdio is the required ACP transport. The client launche
 **Test checkpoint:** Loopback spawn, byte-level framing proof, noisy stderr, and shutdown matrix all green. Cheaper substitute that fails: a transport tested only against an in-process mock.
 
 ## 3. Initialize and Capability Negotiation
+
+
+**Surface:** no
 
 Why this section exists: every connection begins with `initialize`. Versions and capabilities negotiated wrong here break every later call.
 
@@ -95,6 +103,9 @@ Why this section exists: every connection begins with `initialize`. Versions and
 
 ## 4. Session Create and Load
 
+
+**Surface:** no
+
 Why this section exists: sessions are the unit of conversation. Create and load must handle capability absence honestly.
 
 - [ ] `session/new` creates a session and returns its handle with the working directory and options applied. Done when: the loopback proves the params.
@@ -106,6 +117,9 @@ Why this section exists: sessions are the unit of conversation. Create and load 
 **Test checkpoint:** Create and load matrix green, including unsupported-load honesty and lifetime tests. Cheaper substitute that fails: assuming load support everywhere.
 
 ## 5. Prompt Turns with Streaming Updates
+
+
+**Surface:** no
 
 Why this section exists: the prompt turn is the core loop. Updates stream to the UI contract as they arrive, and the turn ends with a stop reason.
 
@@ -122,6 +136,9 @@ Why this section exists: the prompt turn is the core loop. Updates stream to the
 
 ## 6. Cancellation and Timeouts
 
+
+**Surface:** no
+
 Why this section exists: users cancel, agents stall. Both must end the turn cleanly with the session left usable.
 
 - [ ] `session/cancel` interrupts a running turn; the client treats the race (cancel vs completion) deterministically. Done when: the race matrix is tested.
@@ -133,6 +150,9 @@ Why this section exists: users cancel, agents stall. Both must end the turn clea
 **Test checkpoint:** Cancel race matrix and timeout matrix green; session reuse proven. Cheaper substitute that fails: cancel that kills the agent process.
 
 ## 7. Fault Survival: Crashes and Malformed Output
+
+
+**Surface:** no
 
 Why this section exists: agents are separate processes that can die or misbehave. The client survives all of it with the user's work intact.
 
@@ -146,6 +166,9 @@ Why this section exists: agents are separate processes that can die or misbehave
 
 ## 8. Session List, Resume, Close, and Delete
 
+
+**Surface:** no
+
 Why this section exists: the v1 schema carries `session/list`, `session/resume` (no replay), `session/close`, and `session/delete`, each gated by `sessionCapabilities.*`, and D04 T02 §2-§4 set policy for them with no wire owner (groom 2026-09-23). -> XREF: D04 T02 §2, D04 T02 §3, D04 T02 §4 (the policy sections that consume these calls). -> XREF: D03 T01 §7 (crash reattach uses resume).
 
 - [ ] `session/list` returns the agent's sessions where advertised and reports unsupported cleanly. Done when: both peers are tested
@@ -156,6 +179,9 @@ Why this section exists: the v1 schema carries `session/list`, `session/resume` 
 **Test checkpoint:** list, resume, close, and delete matrix green on the loopback, including unsupported-capability honesty and a sibling session surviving a close. Cheaper substitute that fails: killing the process on close.
 
 ## 9. Modes and Config Options
+
+
+**Surface:** no
 
 Why this section exists: `session/set_mode` with `current_mode_update` and `session/set_config_option` with `config_option_update` are how a client switches agent modes and models, and D05 T03 §3 `/model` has no wire owner (groom 2026-09-23). -> XREF: D05 T03 §3 (the command surface that drives these calls).
 

@@ -49,6 +49,9 @@ track: A1
 
 ## 1. Permission Request Handling
 
+
+**Surface:** no
+
 Why this section exists: `session/request_permission` is the safety boundary of the whole product. Deny-by-default, prompt faithfully, answer exactly once.
 
 **Groomed 2026-09-23:** Spec shape corrected: `session/request_permission` is answered with `outcome: selected` carrying an agent-supplied `optionId` (kinds `allow_once`, `allow_always`, `reject_once`, `reject_always`) or `outcome: cancelled`; deny maps to a reject option, and every pending request answers `cancelled` on `session/cancel`.
@@ -62,6 +65,9 @@ Why this section exists: `session/request_permission` is the safety boundary of 
 **Test checkpoint:** Policy matrix, default-deny cases, and exactly-once tests green. Cheaper substitute that fails: allow-by-default with a log line.
 
 ## 2. File-System Methods with Scoped Roots
+
+
+**Surface:** no
 
 Why this section exists: the agent reads and writes through the client. Scoped roots are what keep a prompt-injection from reading the disk.
 
@@ -78,6 +84,9 @@ Why this section exists: the agent reads and writes through the client. Scoped r
 
 ## 3. Terminal Execution
 
+
+**Surface:** no
+
 Why this section exists: agents run commands. Each run is consented, captured, bounded, and killable.
 
 **Groomed 2026-09-23:** Spec shape corrected: `terminal/create` carries the agent's own absolute `cwd`, args, env, and `outputByteLimit` (output past the limit truncates from the start on a character boundary); the agent owns timeouts through `wait_for_exit` and `kill`; methods are create, output, wait_for_exit, kill, release. A client ceiling timeout is extra policy; the cwd must sit inside the scoped roots.
@@ -92,6 +101,9 @@ Why this section exists: agents run commands. Each run is consented, captured, b
 
 ## 4. Grant Scope and Revocation
 
+
+**Surface:** no
+
 Why this section exists: grants are the user's standing choices. Scoped narrowly, revocable instantly, expired automatically.
 
 - [ ] Grants carry kind, scope (path, command pattern), session, and expiry. Done when: the grant fixtures pass.
@@ -103,6 +115,9 @@ Why this section exists: grants are the user's standing choices. Scoped narrowly
 
 ## 5. Grant Audit Log
 
+
+**Surface:** no
+
 Why this section exists: every grant and denial is a security event. The log makes "what did the agent touch" answerable.
 
 - [ ] `src/Notepad.Acp/GrantLog.cs` records actor, time, kind, scope, decision, and reason for every permission event. Done when: the schema test passes.
@@ -113,6 +128,9 @@ Why this section exists: every grant and denial is a security event. The log mak
 **Test checkpoint:** Schema, append-only, and export tests green. Cheaper substitute that fails: logging to a debug console nobody can open.
 
 ## 6. Elicitation Requests
+
+
+**Surface:** no
 
 Why this section exists: `elicitation/create` is an agent-to-client request that needs exactly one answer (`accept`, `decline`, or `cancel`), with an `elicitation/complete` notification and a `clientCapabilities.elicitation` advertisement (form and url modes), and no D03 section answers it (groom 2026-09-23). -> XREF: D05 T02 §5 (the form UI this wire feeds). -> XREF: D03 T01 §5 (routing sends elicitation here).
 

@@ -220,6 +220,8 @@ Why this section exists: the status bar is always visible, so any staleness is a
 
 > **Started:** 2026-09-17T17:55:00Z
 
+**Surface:** yes
+
 Why this section exists: Notepad prints. The slice is small but must be exact: headers, footers, margins, and wrapping as Notepad does them. -> SOURCE: plan-review-D00-T02-s21-2026-09-24-d01t02s5 D00-T02-S21-PR17 D00-T02-S21-PR18 D00-T02-S21-PR19 (print enablement, parity owner, and cancel normalization from the D00 T02 §21 plan review).
 
 **Fidelity:** Notepad print output and dialog -- `resources/baseline/print/`. Header/footer codes and layout match. **Corrected 2026-09-17 (§5 validation):** the seed dir never existed and no stock print artifacts are capturable from a window-station-less session (Server CI runners ship classic notepad, not 11.x); this section creates the dir holding spec-constructed PDF goldens with a provenance README instead. No dialog capture is owed: Page Setup and Print are OS dialogs this section binds but does not build. **Decided 2026-09-17 (§5 validation):** byte-for-byte can only mean self-consistency (two PDF engines never byte-match), so the checkpoint's golden is constructed from the documented code spec plus Page Setup defaults, and parity lives in item 4's per-code coverage; a Win11 session diffing our PDF against stock's stays unfiled future work (cost: one capture session).
@@ -305,6 +307,9 @@ Why this section exists: writers calibrate difficulty. A click computes grade le
 > **Reviewed-tip:** 2ac3a19da25b0d95256a42d9feab33197218df2a
 
 ## 8. Command Palette
+
+
+**Surface:** yes
 
 Why this section exists: every command in one fuzzy list: menu items, agent actions, each runnable by name. Discoverable beats memorable.
 
@@ -568,6 +573,9 @@ Why this section exists: side by side with stock, our chrome reads slightly off 
 
 ## 16. Quarantine the MenuBarTests Flakes
 
+
+**Surface:** no
+
 Why this section exists: three `MenuBarTests` failed nondeterministically on CI within the hours (details in the SOURCE line), each red-then-green with no test-affecting change between, which is exactly the D00 T02 §5 quarantine criterion. Until they are quarantined, every full run gambles on them. **Corrected 2026-09-17 (groom):** UI suites left CI the day this section was filed, so the quarantine proves on the local full run, not a main CI run; the CI signatures below stay as the filing evidence. **Corrected 2026-09-20:** two more `MenuBarTests` flakes (`FileOpenMissingNameOffersCreate`: "menu item MenuFileOpen never dispatched"; `LiveItemsStayEnabledAcrossStates`: `Assert.NotNull`) filed from the D00 T02 §9 night triage (red 02:30 run, green governed re-run, test-identical trees); this section now quarantines five.
 
 **Job:** The suite stays green without the flakes while their owners get a fix-or-remove window. Consumer: every local full run.
@@ -591,6 +599,9 @@ Why this section exists: three `MenuBarTests` failed nondeterministically on CI 
 **Test checkpoint:** All five Skips plus all five rows land; local full run green with the skips counted. Cheaper substitute that fails: Skips without rows, or rows without the quoted proof.
 
 ## 17. About Panel Identity Rows
+
+
+**Surface:** yes
 
 Why this section exists: the shipped Settings About panel (D01 T02 §3) shows name plus assembly version only; its recorded decision lands copyright and publisher rows with D07 identity. This section binds those rows plus links and the logo from the D07 T01 §10 registry. It touches only the About panel's row list; name, version, cards, and treatments stay as shipped.
 
@@ -621,6 +632,9 @@ Why this section exists: the shipped Settings About panel (D01 T02 §3) shows na
 
 ## 18. Fix-or-Remove the MenuBarTests Flakes
 
+
+**Surface:** no
+
 Why this section exists: §16 quarantines five MenuBarTests flakes and hands their fix-or-remove window to the owners, but D01 T02 §1 is stamped, so nobody owns the window (groom 2026-09-23). -> XREF: D01 T01 §35 (the sibling quarantine owner).
 
 - [ ] Each of the five quarantined MenuBarTests is fixed and un-skipped, or removed with its behavior covered elsewhere, inside its window. Done when: the quarantine list drops all five
@@ -630,6 +644,9 @@ Why this section exists: §16 quarantines five MenuBarTests flakes and hands the
 **Test checkpoint:** the five tests pass unskipped in the owed runs, or their removal records the covering test. Cheaper substitute that fails: extending the quarantine.
 
 ## 19. Syllable Endings Keep the Preceding Vowel
+
+
+**Surface:** no
 
 Why this section exists: the §7 panel's round 3 (the Full sign-off) reported that the silent-ending regex in `src/Notepad.Core/Readability.cs` (`SilentEnding`) consumes the vowel before a silent vowel-l ending, so multisyllabic words lose a syllable: `profile`, `profiles`, `tadpole`, and `tadpoles` reduce to `prof` or `tadp` and score one syllable instead of two, understating the Flesch-Kincaid grade the status bar shows. The same unit was patched in three consecutive rounds (R1 pronounced -ed/-es, R2 the ch/sh guard, R3 this), so the fix is a rethink, not a fourth patch: remove only the ending's own letters (match the context with lookbehinds), then sweep a dictionary list that includes multisyllabic words for every ending class. -> SOURCE: GPT-panel-D01-T02-s7-round-3 R3-A1 (candidate f94aeb6).
 
@@ -642,6 +659,9 @@ Why this section exists: the §7 panel's round 3 (the Full sign-off) reported th
 **Test checkpoint:** `dotnet test tests/Unit --filter ReadabilityTests` green with the multisyllabic fixtures and the sweep list; the §7 grade fixtures (20.8, 2.3, 0.0, 12.0) unchanged. Cheaper substitute that fails: a fourth special-case alternative for the next reported word.
 
 ## 20. Menu Separators and Labels Match the Captures
+
+
+**Surface:** yes
 
 Why this section exists: the 2026-10-14 parity review (`docs/parity-review.md`) held our menus against the stock captures and found the §1 record wrong where the captures are the source of truth. §1 records "File ... no separators", but `resources/baseline/stock/notepad-menu-file-n11.2607.14.0-win25h2.png` shows a separator after Save all and after Print; §1 records Edit separators after Undo, Delete, Clear formatting, Define with Bing, Go to, and Time/Date, but `notepad-menu-edit-n11.2607.14.0-win25h2.png` groups Clear formatting with Search with Bing and draws the line after Search with Bing instead. `src/ScratchPad/MenuBar.xaml` follows the wrong record. The same review found three label and icon differences that `docs/menu-audit.md:74-75` deferred to editor sections whose checklists never carry them: the Delete shortcut reads `Delete` (stock `Del`), Zoom reads `Ctrl++` and `Ctrl+-` (stock `Ctrl+Plus` and `Ctrl+Minus`), and View > Markdown's Formatted and Syntax items have no icons (stock shows them). All five are menu-surface text and layout, so they live here, with the menu. -> SOURCE: parity-review-2026-10-14-menus (D6, D7, D8).
 
@@ -668,6 +688,9 @@ Why this section exists: the 2026-10-14 parity review (`docs/parity-review.md`) 
 
 ## 21. Status Bar Segment Layout Matches the Capture
 
+
+**Surface:** yes
+
 Why this section exists: the 2026-10-14 parity review found our status segments packed to the left, while stock lays them across the bar at fixed positions (`resources/baseline/stock/notepad-main-n11.2607.14.0-win25h2.png`: line and column, character count, mode on the left half; zoom, line ending, encoding on the right). §4 pinned order and click behavior, not width or spread, and `src/ScratchPad/StatusBar.xaml` uses one left `*` column and one right `Auto` column. The same review found the Markdown mode switch rendered as a grey button with no icon, where stock shows an `AA` icon and the label with no button chrome (`notepad-status-md-formatted-n11.2607.14.0-win25h2.png`). Our added segments (word count, goal flag, reading level) are decided additions (§7, §9, §11) and keep their places between the stock segments. -> SOURCE: parity-review-2026-10-14-status (D4, D12).
 
 **Fidelity:** stock status bar -- `resources/baseline/stock/notepad-main-n11.2607.14.0-win25h2.png`, `notepad-status-md-formatted-n11.2607.14.0-win25h2.png`, `notepad-status-cr-n11.2607.14.0-win25h2.png`. Each stock segment's left edge sits at the capture's position within 4 px at canonical 900x650; the Markdown switch shows the icon and label without button chrome. Deviations: the §7, §9, and §11 segments, already approved.
@@ -690,6 +713,9 @@ Why this section exists: the 2026-10-14 parity review found our status segments 
 **Test checkpoint:** `dotnet test tests/UI --filter "FullyQualifiedName~StatusBarTests|Visual=Golden" -e SCRATCHPAD_BACKGROUND=1` green with the refreshed goldens; the measured positions quoted. Cheaper substitute that fails: matching one capture by padding while the layout still packs left at another width.
 
 ## 22. Settings Page Chrome and Layout Match the Capture
+
+
+**Surface:** yes
 
 Why this section exists: the 2026-10-14 parity review held our settings page against `resources/baseline/stock/notepad-settings-n11.2607.14.0-win25h2.png` and `-light-` and found four layout differences no section owns: stock draws a title row (back arrow, app icon, app name) where ours shows only a back arrow; stock's `Settings` heading is larger; several card icons differ (App theme, Word wrap, Formatting, Opening files, When Notepad starts, Recent Files); and at the canonical 900 px width stock lays the page out in one column, while ours always puts About in a second column (`SettingsPage.xaml`, `CardsScroll` beside the About panel). Stock shows About as a side panel only at wide widths (`resources/baseline/windows/notepad-open-in-setting-n11.2607.14.0-win25h2.png`). About's content is §17's. -> SOURCE: parity-review-2026-10-14-settings (D9).
 

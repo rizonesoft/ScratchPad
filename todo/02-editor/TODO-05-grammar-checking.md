@@ -48,6 +48,9 @@ track: N2
 
 ## 1. Grammar Engine over the Buffer
 
+
+**Surface:** no
+
 Why this section exists: the UI is thin; the engine carries the semantics. Findings, spans, and explanations are settled and tested here, offline.
 
 **Decided 2026-09-14:** Harper (Automattic/harper, Apache-2.0) embedded as a native library: the best offline open-source grammar engine that embeds in a desktop app (sub-10ms checks, no server, no network). Grammarly-quality is not attainable open-source today; Harper's lint corpus plus the explanation card is the closest embeddable shape. Alternative recorded: a self-hosted LanguageTool server (more languages and rules, JVM weight, a sidecar process to ship and supervise) -- rejected for embed weight. Cost of changing engines: rewrite `src/Notepad.Core/GrammarEngine.cs` plus the native layer; the lint corpus and checkpoints stay.
@@ -61,6 +64,9 @@ Why this section exists: the UI is thin; the engine carries the semantics. Findi
 **Test checkpoint:** `dotnet test --filter GrammarEngine` green on the corpus; perf budget measured; no network touched. Cheaper substitute that fails: grammar that phones home or hangs on ten thousand words.
 
 ## 2. Grammar Underlines and Suggestion Cards
+
+
+**Surface:** yes
 
 Why this section exists: the blue underline is the surface users see. It must render, explain, and apply without ever looking like a spelling squiggle.
 
@@ -83,6 +89,9 @@ Why this section exists: the blue underline is the surface users see. It must re
 
 ## 3. Grammar Toggle and Language Scope
 
+
+**Surface:** yes
+
 Why this section exists: grammar is opinionated and English-first, so it must be trivially scoped: global, per file type, and visible in what it covers.
 
 **Fidelity:** new build, no baseline (extends the D02 T03 §4 settings surface with one grammar row).
@@ -103,6 +112,9 @@ Why this section exists: grammar is opinionated and English-first, so it must be
 **Test checkpoint:** Toggle, live effect, and default driven; capture comparison passes. Cheaper substitute that fails: toggles that need a restart.
 
 ## 4. Style Lints: Passive Voice and Weasel Words
+
+
+**Surface:** yes
 
 Why this section exists: the grammar engine (§1) and cards (§2) gain two style rule sets. No new surface: the lints arrive as cards.
 

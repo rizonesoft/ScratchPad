@@ -48,6 +48,9 @@ track: V1
 
 ## 1. Read-Aloud UI with MP3
 
+
+**Surface:** yes
+
 Why this section exists: writers review by ear. Play, follow, and MP3 export make the voice a daily surface instead of a demo.
 
 **Fidelity:** new build, no baseline (stock Notepad reads nothing aloud).
@@ -70,6 +73,9 @@ Why this section exists: writers review by ear. Play, follow, and MP3 export mak
 
 ## 2. Dictate and Transcribe UI
 
+
+**Surface:** yes
+
 Why this section exists: capture must be one gesture with honest failure: denied mic, long files, and dead network each read clearly.
 
 **Fidelity:** new build, no baseline (stock Notepad takes no dictation).
@@ -91,6 +97,9 @@ Why this section exists: capture must be one gesture with honest failure: denied
 **Test checkpoint:** Capture, denied path, import, and cancel driven. Cheaper substitute that fails: dictation that eats the first second.
 
 ## 3. Provider Settings and Consent
+
+
+**Surface:** yes
 
 Why this section exists: the key and the cloud choice are the trust surface. They persist safely, confirm loudly, and degrade to local when the network dies.
 
@@ -115,6 +124,9 @@ Why this section exists: the key and the cloud choice are the trust surface. The
 **Test checkpoint:** Settings, consent, fallback, and picker driven; key hygiene asserted. Cheaper substitute that fails: consent remembered forever.
 
 ## 4. Voice Menus and Shortcuts
+
+
+**Surface:** yes
 
 Why this section exists: surfaces nobody can find may as well not exist. Voice entries sit in the existing menus with shortcuts and honest disabled states.
 

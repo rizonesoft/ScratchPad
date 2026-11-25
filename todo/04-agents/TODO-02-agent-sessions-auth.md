@@ -49,6 +49,9 @@ track: A2
 
 ## 1. Authenticate and Logout
 
+
+**Surface:** no
+
 Why this section exists: auth state must be explicit and credentials must never touch our files. The platform store owns secrets; we own state.
 
 **Groomed 2026-09-23:** Auth shape corrected per the ACP authentication page: `authMethods` types are `agent` (default: the agent holds its own credentials) and `terminal` (the client runs the agent interactively, advertised through `clientCapabilities.auth.terminal`); the trigger is an `auth_required` error, and `logout` is gated by `agentCapabilities.auth.logout`. Only secrets the app itself holds go to the platform credential store.
@@ -64,6 +67,9 @@ Why this section exists: auth state must be explicit and credentials must never 
 
 ## 2. Session List and Create
 
+
+**Surface:** no
+
 Why this section exists: the session list is the user's map of conversations. Create is exactly-once; the list never shows ghosts.
 
 **Groomed 2026-09-23:** -> XREF: D03 T01 §8 (owns `session/list`, `session/resume`, `session/close`, and `session/delete` on the wire for §2-§4).
@@ -76,6 +82,9 @@ Why this section exists: the session list is the user's map of conversations. Cr
 **Test checkpoint:** Exactly-once create, ghost-free list, and isolation tests green. Cheaper substitute that fails: a list that trusts its cache over the agent.
 
 ## 3. Session Resume and Delete
+
+
+**Surface:** no
 
 Why this section exists: resume must restore context faithfully, and delete must actually delete, including server-side where the protocol offers it.
 
@@ -90,6 +99,9 @@ Why this section exists: resume must restore context faithfully, and delete must
 
 ## 4. Session Close and Cleanup
 
+
+**Surface:** no
+
 Why this section exists: closing ends the conversation's resources: process, grants, temp state. Nothing lingers to surprise the next session.
 
 **Groomed 2026-09-23:** Close corrected: close sends `session/close` where advertised and stops the process only when its last session closes, since §2 allows concurrent sessions on one agent.
@@ -103,6 +115,9 @@ Why this section exists: closing ends the conversation's resources: process, gra
 
 ## 5. Session Log
 
+
+**Surface:** no
+
 Why this section exists: "what happened in that session" must be answerable after the fact, from our side, without the agent's help.
 
 - [ ] `src/Notepad.Agents/SessionLog.cs` records session lifecycle events in the audit log with time, agent, and outcome. Done when: the schema test passes.
@@ -113,6 +128,9 @@ Why this section exists: "what happened in that session" must be answerable afte
 **Test checkpoint:** Schema, redaction, export, and clear tests green. Cheaper substitute that fails: a log that records prompts verbatim.
 
 ## 6. Per-File Sidecar Instructions
+
+
+**Surface:** yes
 
 Why this section exists: notes carry their own agent instructions in a sidecar file next to the note. Project conventions travel with the document, not the app.
 

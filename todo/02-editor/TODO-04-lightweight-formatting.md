@@ -48,6 +48,9 @@ track: N2
 
 ## 1. Format Model over the Buffer
 
+
+**Surface:** no
+
 Why this section exists: formatting is data on top of the buffer, not a second buffer. The model decides what Markdown means here, once.
 
 - [ ] `src/Notepad.Core/FormatModel.cs` represents Notepad's styles as annotations on the §2 buffer. Done when: the model fixtures pass. **Recorded 2026-09-16:** D01 T02 §1 ships File > New Markdown tab disabled; this section enables it through the `MenuCommands` registry and drives it on landing.
@@ -59,6 +62,9 @@ Why this section exists: formatting is data on top of the buffer, not a second b
 **Test checkpoint:** `dotnet test --filter FormatModel` green on model, syntax, and stability fixtures. Cheaper substitute that fails: formatting stored as HTML nobody can diff.
 
 ## 2. Toolbar: Inline Styles and Lists
+
+
+**Surface:** yes
 
 Why this section exists: the toolbar is the surface. Bold, italic, lists, nested lists, and strikethrough must behave as Notepad's.
 
@@ -87,6 +93,9 @@ Why this section exists: the toolbar is the surface. Bold, italic, lists, nested
 
 ## 3. Markdown Syntax and Source Fidelity
 
+
+**Surface:** no
+
 Why this section exists: users type Markdown by hand. It must render, and the file on disk must keep clean Markdown source.
 
 **Groomed 2026-09-13:** Notepad audit: the view switch, the .txt save warning, and per-tab activation are now explicit.
@@ -108,6 +117,9 @@ Why this section exists: users type Markdown by hand. It must render, and the fi
 
 ## 4. Tables by Toolbar and Syntax
 
+
+**Surface:** yes
+
 Why this section exists: tables are the newest formatting surface. Both entry paths (toolbar, Markdown pipes) must work and agree.
 
 **Fidelity:** Notepad tables -- stock crops filed flat under `resources/baseline/stock/` with `-n11.2607.14.0-win25h2` names. Grid behavior and pipe-syntax rendering match the capture. **Corrected 2026-09-17 (groom):** the seed dir `resources/baseline/formatting/` never existed (same seed error as D01 T02 §§1/3/4); this section's capture-first drive files the crops per the D01 T02 §4 precedent.
@@ -126,6 +138,9 @@ Why this section exists: tables are the newest formatting surface. Both entry pa
 **Test checkpoint:** Grid, syntax, and agreement fixtures green; capture comparison passes. Cheaper substitute that fails: tables that save in a private format.
 
 ## 5. Formatting Toggle and Plain-Text Safety
+
+
+**Surface:** no
 
 Why this section exists: formatting is optional in Notepad, and plain text must stay plain. The toggle and the safety net live here.
 

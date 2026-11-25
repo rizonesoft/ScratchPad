@@ -51,6 +51,9 @@ track: A3
 
 ## 1. Panel Shell and Transcript Contract
 
+
+**Surface:** yes
+
 Why this section exists: the panel is new, so its contract is settled before its pixels: placement, transcript data shape, and the stream it consumes.
 
 **Fidelity:** new build, no baseline. The design contract in `docs/ai-panel-contract.md` (written here) is the artifact review judges against.
@@ -69,6 +72,9 @@ Why this section exists: the panel is new, so its contract is settled before its
 **Test checkpoint:** Contract exists and the stream test delivers to it; regions render; toggle driven. Cheaper substitute that fails: pixels first with the contract reconstructed later.
 
 ## 2. Streaming Transcript Rendering
+
+
+**Surface:** yes
 
 Why this section exists: streaming is the product feel. Updates render as they arrive, in order, with content blocks rendered by kind.
 
@@ -89,6 +95,9 @@ Why this section exists: streaming is the product feel. Updates render as they a
 **Test checkpoint:** Scripted turns render by kind in order; perf budget measured; stop reasons visible. Cheaper substitute that fails: a text dump of raw updates.
 
 ## 3. Input, Send, and Stop
+
+
+**Surface:** yes
 
 Why this section exists: input is the user's voice. Send, stop, multiline, and history must all work by keyboard.
 
@@ -111,6 +120,9 @@ Why this section exists: input is the user's voice. Send, stop, multiline, and h
 
 ## 4. Turn States and Cancellation UX
 
+
+**Surface:** yes
+
 Why this section exists: a turn is always in exactly one visible state. Ambiguity here reads as a frozen app.
 
 **Fidelity:** new build, no baseline; judged against `docs/ai-panel-contract.md`.
@@ -129,6 +141,9 @@ Why this section exists: a turn is always in exactly one visible state. Ambiguit
 **Test checkpoint:** State matrix driven; no stuck states; failure and retry driven. Cheaper substitute that fails: states asserted in unit tests while the panel shows one spinner.
 
 ## 5. Agent Picker and History
+
+
+**Surface:** yes
 
 Why this section exists: users switch agents and revisit conversations. The picker shows health honestly; history restores faithfully.
 
@@ -150,6 +165,9 @@ Why this section exists: users switch agents and revisit conversations. The pick
 
 ## 6. Panel and Editor Coexistence
 
+
+**Surface:** yes
+
 Why this section exists: the panel must never break the editor. Both stay live, focused correctly, during turns.
 
 **Fidelity:** new build, no baseline; judged against `docs/ai-panel-contract.md`.
@@ -168,6 +186,9 @@ Why this section exists: the panel must never break the editor. Both stay live, 
 **Test checkpoint:** Focus, concurrency, and layout tests green. Cheaper substitute that fails: coexistence claimed without a concurrency test.
 
 ## 7. Chat Export to Markdown
+
+
+**Surface:** yes
 
 Why this section exists: any agent transcript saves as a Markdown file in one click.
 

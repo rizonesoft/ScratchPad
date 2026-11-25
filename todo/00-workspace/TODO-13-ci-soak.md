@@ -49,6 +49,8 @@ track: W0
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; soak.yml runs on workflow_dispatch only and gating its population is no longer owed).
 
+**Surface:** no
+
 Why this section exists: soak.yml builds only the solution, so every test that launches the ForegroundLog gate fails on the runner with "gate executable missing", and its unfiltered, background-less test step runs a population and environment the governed local run (`docs/testing.md` Run A) never runs, so a red soak says nothing about the gated suite. This section makes the runner able to run what the suite needs and makes the population a recorded decision. It must not weaken any test: fencing and quarantine belong to §2, under the procedure.
 
 **Needs:** Windows host (build/test)
@@ -65,6 +67,8 @@ Why this section exists: soak.yml builds only the solution, so every test that l
 ## 2. Runner Failures Resolved and Soak Green
 
 > **Moved:** 2026-10-14 to docs/testing.md (operator instruction: scheduled test runs retired and testing relaxed, see the testing policy; soak.yml runs on workflow_dispatch only and gating its population is no longer owed).
+
+**Surface:** no
 
 Why this section exists: after §1, the six remaining failures (`GateCalibrationTests.NoPlantKeepsTheGateGreen`, the three sweep-log `LaunchTests`, `LaunchTests.HelperBornAfterTheSweepIsParkedByTheDelayedPass`, and `OffScreenBirthTests.BackgroundRestoreLandsOnTheSuiteDisplay`) passed locally at their stamps, so each is either a runner-environment limit (display topology, desktop session, hook delivery) or a product defect the runner exposes. Neither may be resolved by deleting or silently skipping the test. This section diagnoses each from runner evidence, then fixes it, fences it with a written capability reason, quarantines it under the procedure, or files a product defect with an owner.
 

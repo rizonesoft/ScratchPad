@@ -52,6 +52,9 @@ track: A3
 
 ## 1. Permission Prompt Surface
 
+
+**Surface:** yes
+
 Why this section exists: consent the user does not understand is not consent. The prompt shows kind, scope, and risk with real choices.
 
 **Fidelity:** new build, no baseline; judged against `docs/ai-panel-contract.md`.
@@ -74,6 +77,9 @@ Why this section exists: consent the user does not understand is not consent. Th
 
 ## 2. Tool-Call and Plan Display
 
+
+**Surface:** yes
+
 Why this section exists: users must see what the agent is doing while it does it. Live states, honest completion, no theater.
 
 **Fidelity:** new build, no baseline; judged against `docs/ai-panel-contract.md`.
@@ -93,6 +99,9 @@ Why this section exists: users must see what the agent is doing while it does it
 **Test checkpoint:** State matrix and plan fixtures driven against scripted turns. Cheaper substitute that fails: states asserted without rendering.
 
 ## 3. Diff Review
+
+
+**Surface:** yes
 
 Why this section exists: no agent edit reaches the buffer unseen. The diff shows exactly what would change, in terms the user can verify.
 
@@ -114,6 +123,9 @@ Why this section exists: no agent edit reaches the buffer unseen. The diff shows
 
 ## 4. Apply to Editor through Undo
 
+
+**Surface:** no
+
 Why this section exists: applying is a write, and writes go through the editor's undoable path or they do not go at all.
 
 - [ ] Accepted hunks apply through the `D02 T01` edit interface as undo units. Done when: apply-then-undo restores the buffer exactly.
@@ -126,6 +138,9 @@ Why this section exists: applying is a write, and writes go through the editor's
 **Test checkpoint:** Apply, partial, conflict, dirty, and undo-restores tests green. Cheaper substitute that fails: apply that writes the buffer directly.
 
 ## 5. Elicitation Forms
+
+
+**Surface:** yes
 
 Why this section exists: agents ask structured questions mid-turn. The forms render the schema faithfully and return exactly one answer.
 
@@ -149,6 +164,9 @@ Why this section exists: agents ask structured questions mid-turn. The forms ren
 **Test checkpoint:** Field kinds, dismiss semantics, and malformed schemas driven. Cheaper substitute that fails: elicitation answered without rendering.
 
 ## 6. Selection Actions: Explain, Rewrite, Summarize
+
+
+**Surface:** yes
 
 Why this section exists: this is the answer to Notepad's subscription-gated Write/Rewrite/Summarize. The same verbs, powered by the user's own connected agent, with no Microsoft account, no AI credits, and no paywall. Filed by groom 2026-09-14 from the Notepad surface research.
 
@@ -183,6 +201,9 @@ Why this section exists: this is the answer to Notepad's subscription-gated Writ
 
 ## 7. Document Actions: Translate, Extract, Summarize
 
+
+**Surface:** yes
+
 Why this section exists: some agent work produces new documents, not buffer edits: translation, meeting-note extraction, whole-document summary. New tabs carry them, so nothing is overwritten and no review theater is owed.
 
 **Fidelity:** new build, no baseline; judged against `docs/ai-panel-contract.md`.
@@ -207,6 +228,9 @@ Why this section exists: some agent work produces new documents, not buffer edit
 
 ## 8. Continue Writing with Ghost Drafts
 
+
+**Surface:** yes
+
 Why this section exists: the agent drafts the next paragraph where the caret is. Ghost text shows it; accept applies through undo and dismiss vanishes it.
 
 **Fidelity:** new build, no baseline; judged against `docs/ai-panel-contract.md`.
@@ -230,6 +254,9 @@ Why this section exists: the agent drafts the next paragraph where the caret is.
 
 ## 9. Agent Title Suggestions for Untitled Tabs
 
+
+**Surface:** yes
+
 Why this section exists: the first-line default (D01 T01 §22) is a starting point; the agent suggests better titles on request, applied title-only, never touching content.
 
 **Fidelity:** new build, no baseline (no stock counterpart; judged on its own contract).
@@ -250,6 +277,12 @@ Why this section exists: the first-line default (D01 T01 §22) is a starting poi
 **Test checkpoint:** round-trip, title-only apply, and explicit-only are all driven in the room. Cheaper substitute that fails: a title that edits the note.
 
 ## 10. Grants and Audit Viewer
+
+**Surface:** yes
+**Fidelity:** `docs/design-contract.md` (WinUI 3 native dialog / settings list using theme resources, no hardcoded colors)
+**Job:** let the user inspect remembered `allow_always` and `reject_always` grants, view the grant audit log, and revoke grants individually or in bulk
+**Treatment:** native WinUI 3 list view with clear grant scope, timestamp, decision badge, and revoke action, matching the AI settings surface
+**Chrome:** standard WinUI 3 dialog or settings sub-page linked from the AI settings group (`D05 T03 §6`)
 
 Why this section exists: nothing lists or revokes remembered allow_always and reject_always choices, D03 T02 §4 revocation has no UI, and D03 T02 §5 says the UI surfaces the grant log where this file designs it, with no item doing so (groom 2026-09-23). -> XREF: D03 T02 §4 (grants and revocation), D03 T02 §5 (the audit log).
 

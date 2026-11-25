@@ -61,6 +61,9 @@ track: R1
 
 ## 1. MSIX Package Build
 
+
+**Surface:** no
+
 Why this section exists: the package is the product as the user meets it. It builds in CI, signed, with the app's identity pinned.
 
 **Groomed 2026-09-13:** Notepad audit: the x64 plus ARM64 architecture matrix is now explicit.
@@ -81,6 +84,9 @@ Why this section exists: the package is the product as the user meets it. It bui
 
 ## 2. Clean-Machine Install Test
 
+
+**Surface:** no
+
 Why this section exists: install must work where nothing of ours has ever been. The test proves it on a clean VM, automatically.
 
 - [ ] Install on a clean Windows 11 VM succeeds with no prerequisites beyond the documented ones. Done when: the automated test passes.
@@ -92,6 +98,9 @@ Why this section exists: install must work where nothing of ours has ever been. 
 **Test checkpoint:** Install, launch, and uninstall tests green on a clean VM in CI. Cheaper substitute that fails: install tested on the dev machine.
 
 ## 3. Update Channel with Rollback
+
+
+**Surface:** no
 
 Why this section exists: updates must arrive and must be survivable. A failed update rolls back to a working app, never to a brick.
 
@@ -109,6 +118,9 @@ Why this section exists: updates must arrive and must be survivable. A failed up
 
 ## 4. Release Checklist
 
+
+**Surface:** no
+
 Why this section exists: releases are proven, not declared. The checklist names every proof and blocks the release until each is green. -> SOURCE: operator-finding-2026-09-19-release-acceptance (required list omitted update/rollback proof and an explicit docs-present leg; filed 2026-09-19).
 
 **Groomed 2026-09-23:** CI scope corrected: CI proves build plus launch only, so the checklist runs locally against the candidate tag; add a tag trigger to `build.yml`.
@@ -122,6 +134,9 @@ Why this section exists: releases are proven, not declared. The checklist names 
 
 ## 5. First Signed Release
 
+
+**Surface:** no
+
 Why this section exists: the first release proves the whole pipeline end to end, from tag to installed update.
 
 - [ ] Tagging the release produces the signed MSIX through CI with no manual steps. Done when: the pipeline runs green from tag to artifact.
@@ -133,6 +148,9 @@ Why this section exists: the first release proves the whole pipeline end to end,
 
 ## 6. Store and WinGet Distribution
 
+
+**Surface:** no
+
 Why this section exists: users install from the Store and WinGet. The channels are proven with a published package, not assumed from docs.
 
 - [ ] The MSIX publishes to the Microsoft Store with the listing owned and the submission proven. Done when: the Store listing installs the app on a clean VM.
@@ -143,6 +161,9 @@ Why this section exists: users install from the Store and WinGet. The channels a
 **Test checkpoint:** Store and WinGet installs driven on clean VMs; version lockstep in the checklist. Cheaper substitute that fails: a release page download link called distribution.
 
 ## 7. Share Target Registration
+
+
+**Surface:** yes
 
 Why this section exists: the share contract needs package identity, which only exists here. Split from D01 T01 §24 by phase-1 run 2: registration lives here, the receive path stays there.
 
@@ -165,6 +186,9 @@ Why this section exists: the share contract needs package identity, which only e
 
 ## 8. Inno Setup Installer and Distribution
 
+
+**Surface:** no
+
 Why this section exists: MSIX plus Store plus WinGet (§§1-6) covers the managed path, but some machines refuse it (Store policy, no WinGet, offline media). A signed Inno Setup exe gives those users a direct-download install with the same identity, built from the same CI tag. Toolchain pin: Inno Setup 6.7.3, operator-provisioned 2026-09-18; CI installs this exact version, never latest. Additive by operator direction 2026-09-18: MSIX stays the primary artifact and §§1-7 stand unchanged; if Inno ever replaces MSIX instead, §§1/5/6 plus the D00 T01 §2 and D01 T01 §11 identity references need rework. WinGet stays §6's: this section distributes through the release page only. -> XREF: D07 T01 §1 (the pinned identity this installer reuses: exe, AppId, ProgId, URL scheme, associations).
 
 - [ ] An Inno Setup script (`installer/ScratchPad.iss`) builds `ScratchPadSetup.exe` from the CI build output with the app id and version stamped from the §1 identity record. Done when: the script plus the version-stamping step exist and a local Windows build produces the exe.
@@ -178,6 +202,9 @@ Why this section exists: MSIX plus Store plus WinGet (§§1-6) covers the manage
 **Test checkpoint:** Signed setup exe artifact in CI with §1 identity; clean-VM install, launch, and uninstall green; checksums published on the release draft. Cheaper substitute that fails: an unsigned exe on a release page.
 
 ## 9. Dynamic Version Scheme
+
+
+**Surface:** no
 
 Why this section exists: the only version source is the release tag. A tag-derived versioner computes SemVer from the tag plus height at build time, so releasing is tagging and no hand-edited version string can drift between the assembly, the About panel, the installer, and the feed. The stub `0.0.0` default (D00 T01 §2) retires to tagless local builds only. Operator-confirmed 2026-09-19: the scheme stays as filed.
 
@@ -193,6 +220,9 @@ Why this section exists: the only version source is the release tag. A tag-deriv
 
 ## 10. Product Identity Registry
 
+
+**Surface:** no
+
 Why this section exists: the product's legal and brand strings live in exactly one machine-readable place. The About panel (D01 T02 §17), the installers (§§1, 8), and the headers below all render from it, so identity can never disagree with itself. The app name is final (D01 T02 §13 shipped); this section owns everything around it. Operator-confirmed 2026-09-19: GPL-3.0-or-later (SPDX `GPL-3.0-or-later`).
 
 **Groomed 2026-09-23:** Already present: `resources/rizonesoft-logo-{dark,light}.{svg,png}` exist; `resources/brand/` does not yet.
@@ -206,6 +236,9 @@ Why this section exists: the product's legal and brand strings live in exactly o
 **Test checkpoint:** Registry parses with confirmed URLs and verified assets; header check green with a red probe; the About row list is complete for D01 T02 §17. Cheaper substitute that fails: strings pasted per surface.
 
 ## 11. Help Content Pipeline
+
+
+**Surface:** no
 
 Why this section exists: the per-section `docs/user-guide/` pages are the help source, and this section turns them into shippable offline help. Operator direction 2026-09-19 picked browser-based local HTML over an in-app viewer (parity-pure: no new chrome) with F1 context help (D01 T01 §33) opening it. Web publishing is deferred to §12; in-app only for v1.
 
@@ -221,6 +254,9 @@ Why this section exists: the per-section `docs/user-guide/` pages are the help s
 
 ## 12. Guide Web Publishing and Link Switch
 
+
+**Surface:** no
+
 Why this section exists: this is the remembered afterwards. Operator direction 2026-09-19 defers web publishing past v1; when it lands, F1 and the help links open the published pages instead of the local HTML. The §5 dependency parks this row until the first signed release ships.
 
 - [ ] The guide HTML publishes to the rizonesoft.com docs path by a mechanism decided at build (CI deploy or operator upload, operator-confirmed). Done when: published pages match the packaged HTML content with the web base.
@@ -230,6 +266,9 @@ Why this section exists: this is the remembered afterwards. Operator direction 2
 **Test checkpoint:** Published pages match packaged content; F1 reads web online and local offline. Cheaper substitute that fails: web pages without the base flip, or the flip without fallback.
 
 ## 13. User-Guide Backfill
+
+
+**Surface:** no
 
 Why this section exists: the README requires a `docs/user-guide/` page per user-facing section, yet the folder does not exist while many user-facing sections have shipped, so §11's help source and D01 T01 §33's F1 help have nothing to show (groom 2026-09-23). -> XREF: D07 T01 §11 (the pipeline that consumes these pages).
 

@@ -385,6 +385,8 @@ Why this section exists: Notepad opens new windows, and the "Opening files" sett
 
 > **Moved:** 2026-09-14 to docs/testing.md (operator instruction: Conclave-PC VM testing retired; the border defect was VM-session-only and the host renders stock parity, proven by FreshCaptureMatchesGolden green plus local pixel inspection).
 
+**Surface:** yes
+
 Why this section exists: the operator viewed the running app over RDP on Conclave-PC and reported the window border renders wrong. §1 shipped the frame green on CI, so this is new granularity on shipped work, not a §1 reopen. The app itself runs correctly there since the hook-degrade fix (window `Untitled - ScratchPad` verified live in the console session): only the border chrome is in question.
 
 **Fidelity:** Notepad main window border -- `resources/baseline/stock/notepad-main-n11.2607.14.0-win25h2.png` and its `-light-` twin. Border thickness, color, and corner radius match the capture on every side.
@@ -444,6 +446,8 @@ Why this section exists: the operator supplied the app icon. It must show in the
 ## 12. Split View
 
 > **Moved:** 2026-09-14 to todo/02-editor/TODO-01-editing-surface.md (D02 T01 §16; phase-1 run 2 cycle repair: split needs live editor views, which cannot exist behind the T01-whole gate; in-tree move, the D02 row carries the work and this row is skipped so it counts once).
+
+**Surface:** no
 
 - [ ] ~~Split one file into two views on the same buffer, edits visible in both. Done when: typing in one pane appears in the other under host drive.~~ Moved 2026-09-14 to todo/02-editor/TODO-01-editing-surface.md §16.
 - [ ] ~~Split two different files side by side. Done when: each pane shows its file with independent dirty state.~~ Moved 2026-09-14 to todo/02-editor/TODO-01-editing-surface.md §16.
@@ -521,6 +525,8 @@ Why this section exists: writers who measure want top words, sentence lengths, a
 ## 15. Distraction-Free Focus Mode
 
 > **Moved:** 2026-09-14 to todo/02-editor/TODO-01-editing-surface.md (D02 T01 §17; phase-1 run 2 cycle repair: paragraph emphasis needs the rendered surface, which cannot exist behind the T01-whole gate; in-tree move, the D02 row carries the work and this row is skipped so it counts once).
+
+**Surface:** no
 
 - [ ] ~~Focus mode enters and exits under host drive. Done when: chrome fades on entry and restores exactly on exit.~~ Moved 2026-09-14 to todo/02-editor/TODO-01-editing-surface.md §17.
 - [ ] ~~The current paragraph stays lit while the rest dims. Done when: captures show the emphasis.~~ Moved 2026-09-14 to todo/02-editor/TODO-01-editing-surface.md §17.
@@ -744,6 +750,8 @@ Why this section exists: untitled tabs show their first line as the live default
 ## 23. Side-by-Side Tab Diff
 
 > **Moved:** 2026-09-14 to todo/02-editor/TODO-01-editing-surface.md (D02 T01 §19; phase-1 run 2 cycle repair: diffing open tabs needs buffer content plus the moved split, neither behind the T01-whole gate; in-tree move, the D02 row carries the work and this row is skipped so it counts once).
+
+**Surface:** no
 
 - [ ] ~~Any two open tabs pair into a diff. Done when: the pair path is driven.~~ Moved 2026-09-14 to todo/02-editor/TODO-01-editing-surface.md §19.
 - [ ] ~~Word-level change marks render on both sides. Done when: fixtures match exactly.~~ Moved 2026-09-14 to todo/02-editor/TODO-01-editing-surface.md §19.
@@ -1001,6 +1009,9 @@ Why this section exists: two more UI tests failed nondeterministically on the D0
 
 ## 33. F1 Context Help
 
+
+**Surface:** yes
+
 Why this section exists: F1 summons the guide page for the focused surface. Deliberate addition beyond parity (stock Notepad binds no help to F1), justified like the AI panel: agent, consent, and diff flows need explanation where the user is. Operator direction 2026-09-19 picked browser-based over an in-app viewer, so no new chrome ships here.
 
 **Fidelity:** No new chrome; the default browser opens outside the app, so no capture compares. Stock binds nothing to F1, which is the deviation, fenced above.
@@ -1023,6 +1034,9 @@ Why this section exists: F1 summons the guide page for the focused surface. Deli
 **Test checkpoint:** Drive proves mapped, unmapped, and fallback cases with matched URIs; guide documents the behavior. Cheaper substitute that fails: F1 opening a fixed home page regardless of focus.
 
 ## 34. Pinned-Tab Close Regressions
+
+
+**Surface:** yes
 
 Why this section exists: two §13 drives fail deterministically in the night runs (`SingleCloseStillClosesPinned` and `CloseRightSkipsPinned`, both `Assert.NotNull` in the pin-close path, red in the 02:30 collection and red again in the governed re-run), so the pinned close path regressed after §13 stamped green and needs its cause found, not its tests skipped.
 
@@ -1050,6 +1064,9 @@ Why this section exists: two §13 drives fail deterministically in the night run
 **Test checkpoint:** Both tests pass in the room and in a full default UI run with the causes quoted plus the visible outcomes asserted (PR28, PR29); no Skip carries them. Cheaper substitute that fails: green by quarantine.
 
 ## 35. Fix-or-Remove the Night-Triage Quarantines
+
+
+**Surface:** no
 
 Why this section exists: the D00 T02 §9 night triage quarantined 7 UI tests (red-green flakes, Skip plus quarantine-list rows, all due 2026-09-27), but their owning behavior sections (D01 T01 §4, §6, §7, §21, §30) are all stamped and cannot absorb the fix-or-remove work. Without a tree owner for the windows, seven UI behaviors run nowhere with no tracked reinstatement. This section owns all seven windows. -> SOURCE: night-triage-quarantines-2026-09-20 (the 7 red-then-green pairs quoted in `docs/reviews/00-workspace/D00-T02-s9.md`, rows in `docs/soak-and-quarantine.md`, all due 2026-09-27). -> SOURCE: plan-review-D00-T02-s9-2026-09-20-s35 D00-T02-S9-PR26 D00-T02-S9-PR27 (removal bar plus dependencies from the §9 plan review).
 
@@ -1082,6 +1099,9 @@ Why this section exists: the D00 T02 §9 night triage quarantined 7 UI tests (re
 
 ## 36. Bounded Single-Instance Redirect
 
+
+**Surface:** yes
+
 Why this section exists: a second launch that finds a primary instance still shutting down hangs forever. `RedirectAndExitAsync` (`src/ScratchPad/App.Launch.cs`) awaits `AppInstance.RedirectActivationToAsync` with no bound, so the launcher lives on with no window and never exits. Measured 2026-09-26 in the D00 T02 §48 stamp Run A: `DirtyPromptTests` launched pid 53276 while the previous test's primary was closing; it sat idle (all threads waiting, zero top-level windows) for over 20 minutes, and every later launch redirected into it and exited, cascading five UI failures. For a user, the files a second launch was asked to open would never appear.
 
 **Fidelity:** new build, no baseline (stock Notepad's second launch into a closing instance was not probed; the parity rule it must keep is §8's single-instance routing).
@@ -1106,6 +1126,9 @@ Why this section exists: a second launch that finds a primary instance still shu
 
 ## 37. Tab Width, Title Clipping, and Close Glyph Match the Capture
 
+
+**Surface:** yes
+
 Why this section exists: the 2026-10-14 parity review (`docs/parity-review.md`) found our tabs narrower than stock and drawn differently. At canonical 900x650, stock's selected Untitled tab spans about x 55 to 295 (`resources/baseline/stock/notepad-main-n11.2607.14.0-win25h2.png`); ours spans about x 40 to 142, because `TabBar.xaml` sets `TabWidthMode="SizeToContent"` and the tab sizes to its title (`NaturalTabWidth = 134` at `src/ScratchPad/TabBar.xaml.cs:75` is only the `MaxWidth` clamp `ShrinkTabsToFit` applies when tabs must shrink). Stock clips a long title at the tab edge (`notepad-firstline-truncate-n11.2607.14.0-win25h2.png`), ours ellipsizes (`TextTrimming.CharacterEllipsis`, `TabBar.xaml.cs:758`). Stock shows the close glyph on the selected tab only, with inactive tabs bare (`notepad-tabs-n11.2607.14.0-win25h2.png`); ours shows it on every tab, although §3 records "the X hides until hover". §3 and §27 pinned order, dot, glyph, and heights, not width or visibility. -> SOURCE: parity-review-2026-10-14-tabs (D5).
 
 **Fidelity:** stock tab strip -- `resources/baseline/stock/notepad-main-n11.2607.14.0-win25h2.png`, `notepad-tabs-n11.2607.14.0-win25h2.png`, `notepad-firstline-truncate-n11.2607.14.0-win25h2.png`, `notepad-firstline-title-n11.2607.14.0-win25h2.png`. Natural tab width, title clipping, and close-glyph visibility (selected and hovered tabs only) match the captures; shrink behavior with many tabs stays as shipped.
@@ -1126,6 +1149,9 @@ Why this section exists: the 2026-10-14 parity review (`docs/parity-review.md`) 
 **Test checkpoint:** `dotnet test tests/UI --filter "FullyQualifiedName~TabBarTests|FullyQualifiedName~PinnedTabsTests|Visual=Golden" -e SCRATCHPAD_BACKGROUND=1` green with the goldens refreshed per procedure. Cheaper substitute that fails: a fixed width that matches one DPI and overflows the strip with many tabs.
 
 ## 38. Single-Button Dialogs Carry the Accent Default Button
+
+
+**Surface:** yes
 
 Why this section exists: the 2026-10-14 parity review found that our dialogs with only an OK button draw it plain, while stock draws it as the accent default button (`resources/baseline/stock/notepad-fail-locked-n11.2607.14.0-win25h2.png`, `notepad-fail-missing-n11.2607.14.0-win25h2.png`, `resources/baseline/session/notepad-missing-notice-n11.2607.14.0-win25h2.png`). `OpenFailureDialog`, `MissingFileDialog`, `PrintFailureDialog`, `SaveFailureDialog`, and `CorruptSettingsDialog` set `CloseButtonText = "OK"` with no `DefaultButton`, while our Yes/No and save prompts set `DefaultButton = Primary` and already match. §4 and §6 recorded the text and the OK-only shape, not the button style. -> SOURCE: parity-review-2026-10-14-dialogs (D10).
 

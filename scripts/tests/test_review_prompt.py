@@ -385,7 +385,7 @@ class Refusals(Filler):
 class TodoLookup(Filler):
     graph = textwrap.dedent('''\
         import json, sys
-        if sys.argv[1:] == ["resolve", "D00 T01 §7"]:
+        if sys.argv[1:] in (["resolve", "D00 T01 §7"], ["resolve", "--json", "D00 T01 §7"]):
             print(json.dumps({"ref": "D00 T01 §7", "path": "todo/00-x/TODO-01-y.md",
                               "body": "## 7. Example\\n\\n**Surface:** no\\n", "exit": 3}))
             sys.exit(3)
@@ -443,7 +443,7 @@ class FidelityLookup(Filler):
             "D00 T02 §4": "## 4. Empty duplicate surface\\n\\n**Surface:**\\n**Surface:** no\\n",
             "D00 T02 §5": "## 5. Empty duplicate fidelity\\n\\n**Surface:** yes\\n**Fidelity:**\\n**Fidelity:** docs/x.md\\n",
         }
-        ref = sys.argv[2] if sys.argv[1:2] == ["resolve"] and len(sys.argv) == 3 else None
+        ref = sys.argv[-1] if sys.argv[1:2] == ["resolve"] and len(sys.argv) in (3, 4) else None
         if ref == "D00 T03 §1":
             print(json.dumps({"ref": ref, "path": "todo/00-x/TODO-03-z.md", "exit": 0}))
             sys.exit(0)
@@ -855,6 +855,76 @@ class ThroughTheDispatcher(Harness):
         self.assertIn(CAND, sent)
         self.assertEqual(sent, filled.read_text(encoding="utf-8").rstrip("\n") + self.module().review_pin.SEVERITY_RUBRIC)
         self.assertEqual(PLACEHOLDER.findall(sent), [])
+
+
+class RealScratchPadGraphFidelity(unittest.TestCase):
+    """Proves real ScratchPad scripts/todo-graph.py resolve --json + review-prompt.py --ref end to end."""
+
+    def test_real_graph_resolves_candidate_fidelity_no_surface_and_refuses_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            install(repo)
+            shutil.copy(SCRIPTS / "todo-graph.py", repo / "scripts" / "todo-graph.py")
+            git = lambda *args: subprocess.run(
+                ["git", "-C", str(repo), *args], check=True, capture_output=True, text=True
+            )
+            git("init", "-q")
+            git("config", "user.email", "test@example.com")
+            git("config", "user.name", "Test")
+            dom = repo / "todo/00-core"
+            dom.mkdir(parents=True)
+            (dom / "INDEX.md").write_text("[TODO-01-alpha.md](./TODO-01-alpha.md)\n", encoding="utf-8")
+            todo = dom / "TODO-01-alpha.md"
+            v1 = (
+                "---\nid: alpha\ndomain: 00-core\nstatus: active\ntitle: \"TODO-01 -- Alpha\"\n---\n\n"
+                "# TODO-01 -- Alpha\n\n## Implementation Order\n\n"
+                "| Order | Section | Deliverable | Depends On | Status |\n"
+                "| :---: | :-----: | ----------- | ---------- | :----: |\n"
+                "| 1 | §1 | UI surface | -- | [ ] |\n"
+                "| 2 | §2 | Backend only | -- | [ ] |\n"
+                "| 3 | §3 | Missing surface | -- | [ ] |\n\n"
+                "## 1. UI surface\n\n**Surface:** yes\n**Fidelity:** `docs/design/v1.md` section 1\n"
+                "**Job:** render\n**Treatment:** native\n**Chrome:** frame\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n\n"
+                "## 2. Backend only\n\n**Surface:** no\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n\n"
+                "## 3. Missing surface\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n"
+            )
+            todo.write_text(v1, encoding="utf-8")
+            git("add", "todo")
+            git("commit", "-q", "-m", "v1 todo")
+            cand = git("rev-parse", "HEAD").stdout.strip()
+            # Mutate working tree Fidelity so candidate vs working tree differ.
+            todo.write_text(v1.replace("docs/design/v1.md", "docs/design/v2-working-tree.md"), encoding="utf-8")
+            out = Path(tmp) / "prompt.md"
+
+            def fill(ref):
+                return subprocess.run(
+                    [sys.executable, "-B", str(repo / "scripts/review-prompt.py"), "--kind", "round",
+                     "--candidate", cand, "--ref", ref, "--purpose", "Check real graph.",
+                     "--governing", "docs/design-contract.md", "--out", str(out)],
+                    capture_output=True, text=True, timeout=60, cwd=repo,
+                )
+
+            r1 = fill("D00 T01 §1")
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            txt1 = out.read_text(encoding="utf-8")
+            self.assertIn("- Fidelity: `docs/design/v1.md` section 1.", txt1)
+            self.assertNotIn("v2-working-tree.md", txt1)
+
+            r2 = fill("D00 T01 §2")
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            self.assertIn("- Fidelity: `none (Surface: no)`.", out.read_text(encoding="utf-8"))
+
+            r3 = fill("D00 T01 §3")
+            self.assertEqual(r3.returncode, 2)
+            self.assertIn("unambiguous Surface", r3.stderr)
+
+            # Default resolve stays human-readable while --json emits machine JSON.
+            human = subprocess.run(
+                [sys.executable, "-B", str(repo / "scripts/todo-graph.py"), "resolve", "D00 T01 §1"],
+                capture_output=True, text=True, timeout=60, cwd=repo,
+            )
+            self.assertEqual(human.returncode, 0)
+            self.assertIn("path       todo/00-core/TODO-01-alpha.md", human.stdout)
 
 
 if __name__ == "__main__":

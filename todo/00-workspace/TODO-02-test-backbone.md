@@ -550,6 +550,8 @@ Why this section exists: the D00 T02 §9 R5 review left two advisories on the ne
 
 > **Started:** 2026-09-21T08:32:41Z
 
+**Surface:** no
+
 Why this section exists: the §9 evidence proves the demand-fired path (04:13:43 dry run, all legs plus soak), but no timer-fired run has completed end to end (the 02:30 parent died mid-loop), and the only completed task returned 1. Until a timer fire completes — and repeats, and runs green after the known reds resolve — scheduler-path reliability and regression-green are both unproven. -> SOURCE: plan-review-D00-T02-s9-2026-09-20-s16 D00-T02-S9-PR3 D00-T02-S9-PR4 D00-T02-S9-PR12 (timer completion, post-fix green, and repeat verification from the §9 plan review). -> SOURCE: plan-review-D00-T02-s14-2026-09-20-s16 D00-T02-S14-PR16 D00-T02-S14-PR17 D00-T02-S14-PR22 (recovery, matrix proofs, and full-run acceptance findings from the §14 plan review). -> SOURCE: plan-review-D00-T02-s15-2026-09-21-s16 D00-T02-S15-PR1 D00-T02-S15-PR2 D00-T02-S15-PR3 D00-T02-S15-PR4 D00-T02-S15-PR5 D00-T02-S15-PR6 D00-T02-S15-PR7 D00-T02-S15-PR8 D00-T02-S15-PR9 D00-T02-S15-PR10 D00-T02-S15-PR11 D00-T02-S15-PR12 D00-T02-S15-PR14 D00-T02-S15-PR15 D00-T02-S15-PR16 D00-T02-S15-PR25 D00-T02-S15-PR29 D00-T02-S15-PR27 (timer rigor, durable evidence, recovery, omission gate, and snapshot trust from the §15 plan review).
 
 **Needs:** Windows host (build/test)
