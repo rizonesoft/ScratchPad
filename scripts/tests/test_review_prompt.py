@@ -882,11 +882,13 @@ class RealScratchPadGraphFidelity(unittest.TestCase):
                 "| :---: | :-----: | ----------- | ---------- | :----: |\n"
                 "| 1 | §1 | UI surface | -- | [ ] |\n"
                 "| 2 | §2 | Backend only | -- | [ ] |\n"
-                "| 3 | §3 | Missing surface | -- | [ ] |\n\n"
+                "| 3 | §3 | Missing surface | -- | [ ] |\n"
+                "| 4 | §4 | Ambiguous surface | -- | [ ] |\n\n"
                 "## 1. UI surface\n\n**Surface:** yes\n**Fidelity:** `docs/design/v1.md` section 1\n"
                 "**Job:** render\n**Treatment:** native\n**Chrome:** frame\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n\n"
                 "## 2. Backend only\n\n**Surface:** no\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n\n"
-                "## 3. Missing surface\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n"
+                "## 3. Missing surface\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n\n"
+                "## 4. Ambiguous surface\n\n**Surface:** yes\n**Surface:** no\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n"
             )
             todo.write_text(v1, encoding="utf-8")
             git("add", "todo")
@@ -917,6 +919,10 @@ class RealScratchPadGraphFidelity(unittest.TestCase):
             r3 = fill("D00 T01 §3")
             self.assertEqual(r3.returncode, 2)
             self.assertIn("unambiguous Surface", r3.stderr)
+
+            r4 = fill("D00 T01 §4")
+            self.assertEqual(r4.returncode, 2)
+            self.assertIn("unambiguous Surface", r4.stderr)
 
             # Default resolve stays human-readable while --json emits machine JSON.
             human = subprocess.run(
