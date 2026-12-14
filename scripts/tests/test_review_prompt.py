@@ -132,6 +132,18 @@ class FillEachKind(Filler):
                 else:
                     self.assertNotIn(closing, written)
 
+    def test_completion_and_reconciliation_prompts_ask_for_the_class_and_its_same_cause_rule(self):
+        # D00 T05 §2: the field and the rule that one cause keeps one slug.
+        for kind in ("completion", "reconciliation"):
+            with self.subTest(kind):
+                extra = ["--ref", REF] + (["--todo", TODO] if kind == "completion" else [])
+                self.ok(kind, *extra)
+                written = self.out.read_text(encoding="utf-8")
+                self.assertIn("one `Class: <slug>` line", written)
+                self.assertIn("the same slug for the same cause even when its line or wording moved"
+                              if kind == "completion" else "the same slug for the same cause, even when its line or "
+                              "wording moved", written)
+
     def test_saved_file_is_the_prompt_and_values_appear(self):
         text = self.ok("completion", "--ref", REF, "--todo", TODO, "--fidelity", "design/main-window.png")
         self.assertEqual(self.out.read_text(encoding="utf-8"), text)
@@ -385,7 +397,7 @@ class Refusals(Filler):
 class TodoLookup(Filler):
     graph = textwrap.dedent('''\
         import json, sys
-        if sys.argv[1:] in (["resolve", "D00 T01 §7"], ["resolve", "--json", "D00 T01 §7"]):
+        if sys.argv[1:] == ["resolve", "D00 T01 §7"]:
             print(json.dumps({"ref": "D00 T01 §7", "path": "todo/00-x/TODO-01-y.md",
                               "body": "## 7. Example\\n\\n**Surface:** no\\n", "exit": 3}))
             sys.exit(3)
@@ -443,7 +455,7 @@ class FidelityLookup(Filler):
             "D00 T02 §4": "## 4. Empty duplicate surface\\n\\n**Surface:**\\n**Surface:** no\\n",
             "D00 T02 §5": "## 5. Empty duplicate fidelity\\n\\n**Surface:** yes\\n**Fidelity:**\\n**Fidelity:** docs/x.md\\n",
         }
-        ref = sys.argv[-1] if sys.argv[1:2] == ["resolve"] and len(sys.argv) in (3, 4) else None
+        ref = sys.argv[2] if sys.argv[1:2] == ["resolve"] and len(sys.argv) == 3 else None
         if ref == "D00 T03 §1":
             print(json.dumps({"ref": ref, "path": "todo/00-x/TODO-03-z.md", "exit": 0}))
             sys.exit(0)
@@ -853,84 +865,196 @@ class ThroughTheDispatcher(Harness):
         self.assertIsNotNone(summary)
         sent = self.calls()[-1]["stdin"]
         self.assertIn(CAND, sent)
-        self.assertEqual(sent, filled.read_text(encoding="utf-8").rstrip("\n") + self.module().review_pin.SEVERITY_RUBRIC)
+        self.assertEqual(sent, filled.read_text(encoding="utf-8").rstrip("\n") + self.module().review_pin.APPENDED_TO_EVERY_PASS)
         self.assertEqual(PLACEHOLDER.findall(sent), [])
 
 
-class RealScratchPadGraphFidelity(unittest.TestCase):
-    """Proves real ScratchPad scripts/todo-graph.py resolve --json + review-prompt.py --ref end to end."""
+class ThreatModelPromptTests(Filler):
+    TM = "Windows and Linux Python 3.11+; single writer; normal repo files; CLI and repo TODO inputs."
+    graph = textwrap.dedent(f"""\
+        import json, sys
+        print(json.dumps({{"ref": {REF!r}, "path": {TODO!r}, "number": 7,
+                          "body": "## 7. Example\\n\\n**Surface:** no\\n**Threat model:** {TM}\\n", "exit": 0}}))
+    """)
 
-    def test_real_graph_resolves_candidate_fidelity_no_surface_and_refuses_missing(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            repo = Path(tmp) / "repo"
-            install(repo)
-            shutil.copy(SCRIPTS / "todo-graph.py", repo / "scripts" / "todo-graph.py")
-            git = lambda *args: subprocess.run(
-                ["git", "-C", str(repo), *args], check=True, capture_output=True, text=True
-            )
-            git("init", "-q")
-            git("config", "user.email", "test@example.com")
-            git("config", "user.name", "Test")
-            dom = repo / "todo/00-core"
-            dom.mkdir(parents=True)
-            (dom / "INDEX.md").write_text("[TODO-01-alpha.md](./TODO-01-alpha.md)\n", encoding="utf-8")
-            todo = dom / "TODO-01-alpha.md"
-            v1 = (
-                "---\nid: alpha\ndomain: 00-core\nstatus: active\ntitle: \"TODO-01 -- Alpha\"\n---\n\n"
-                "# TODO-01 -- Alpha\n\n## Implementation Order\n\n"
-                "| Order | Section | Deliverable | Depends On | Status |\n"
-                "| :---: | :-----: | ----------- | ---------- | :----: |\n"
-                "| 1 | §1 | UI surface | -- | [ ] |\n"
-                "| 2 | §2 | Backend only | -- | [ ] |\n"
-                "| 3 | §3 | Missing surface | -- | [ ] |\n"
-                "| 4 | §4 | Ambiguous surface | -- | [ ] |\n\n"
-                "## 1. UI surface\n\n**Surface:** yes\n**Fidelity:** `docs/design/v1.md` section 1\n"
-                "**Job:** render\n**Treatment:** native\n**Chrome:** frame\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n\n"
-                "## 2. Backend only\n\n**Surface:** no\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n\n"
-                "## 3. Missing surface\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n\n"
-                "## 4. Ambiguous surface\n\n**Surface:** yes\n**Surface:** no\n\n- [ ] Build\n\n**Test checkpoint:** ok.\n"
-            )
-            todo.write_text(v1, encoding="utf-8")
-            git("add", "todo")
-            git("commit", "-q", "-m", "v1 todo")
-            cand = git("rev-parse", "HEAD").stdout.strip()
-            # Mutate working tree Fidelity so candidate vs working tree differ.
-            todo.write_text(v1.replace("docs/design/v1.md", "docs/design/v2-working-tree.md"), encoding="utf-8")
-            out = Path(tmp) / "prompt.md"
+    def test_all_four_kinds_carry_threat_model_verbatim_and_plan_asks_adequacy(self):
+        shutil.copy(SCRIPTS / "review_pin.py", self.root / "scripts" / "review_pin.py")
+        (self.root / ".conclave").mkdir(exist_ok=True)
+        (self.root / ".conclave" / "reviewers.toml").write_text(textwrap.dedent("""\
+            schema_version = 1
+            [reviewers.sol]
+            cli = "codex"
+            model = "gpt-6.1-sol"
+            [routes]
+            claude = ["sol"]
+            [schedule]
+            policy = "three-pass"
+            threat_model = true
+            [schedule.plan]
+            lenses = ["plan"]
+            [[schedule.rounds]]
+            lenses = ["adversarial"]
+            [schedule.completion]
+            lenses = ["plan-delivery"]
+            [schedule.reconciliation]
+            lenses = ["adversarial", "plan-delivery"]
+        """), encoding="utf-8")
+        for kind in KINDS:
+            text = self.ok(kind, "--ref", REF)
+            with self.subTest(kind=kind):
+                self.assertIn(f"- Threat model: {self.TM}", text)
+                if kind == "plan":
+                    self.assertIn("accept the section's proposed `**Threat model:**`", text)
+                    self.assertIn("name what it must add as a `P1` or `P2` gap", text)
 
-            def fill(ref):
-                return subprocess.run(
-                    [sys.executable, "-B", str(repo / "scripts/review-prompt.py"), "--kind", "round",
-                     "--candidate", cand, "--ref", ref, "--purpose", "Check real graph.",
-                     "--governing", "docs/design-contract.md", "--out", str(out)],
-                    capture_output=True, text=True, timeout=60, cwd=repo,
-                )
+    def test_default_or_disabled_pin_with_populated_model_omits_mandatory_plan_grading_instruction(self):
+        # Absent pin: carries the populated Threat model line, but omits mandatory P1/P2 adequacy grading.
+        absent = self.ok("plan", "--ref", REF)
+        self.assertIn(f"- Threat model: {self.TM}", absent)
+        self.assertNotIn("accept the section's proposed", absent)
+        # Explicit threat_model = false pin: also omits mandatory P1/P2 adequacy grading.
+        shutil.copy(SCRIPTS / "review_pin.py", self.root / "scripts" / "review_pin.py")
+        (self.root / ".conclave").mkdir(exist_ok=True)
+        (self.root / ".conclave" / "reviewers.toml").write_text(textwrap.dedent("""\
+            schema_version = 1
+            [reviewers.sol]
+            cli = "codex"
+            model = "gpt-6.1-sol"
+            [routes]
+            claude = ["sol"]
+            [schedule]
+            policy = "three-pass"
+            threat_model = false
+            [schedule.plan]
+            lenses = ["plan"]
+            [[schedule.rounds]]
+            lenses = ["adversarial"]
+            [schedule.completion]
+            lenses = ["plan-delivery"]
+            [schedule.reconciliation]
+            lenses = ["adversarial", "plan-delivery"]
+        """), encoding="utf-8")
+        disabled = self.ok("plan", "--ref", REF)
+        self.assertIn(f"- Threat model: {self.TM}", disabled)
+        self.assertNotIn("accept the section's proposed", disabled)
 
-            r1 = fill("D00 T01 §1")
-            self.assertEqual(r1.returncode, 0, r1.stderr)
-            txt1 = out.read_text(encoding="utf-8")
-            self.assertIn("- Fidelity: `docs/design/v1.md` section 1.", txt1)
-            self.assertNotIn("v2-working-tree.md", txt1)
+    def test_corrupt_pin_refuses_and_preserves_prior_output(self):
+        shutil.copy(SCRIPTS / "review_pin.py", self.root / "scripts" / "review_pin.py")
+        (self.root / ".conclave").mkdir(exist_ok=True)
+        (self.root / ".conclave" / "reviewers.toml").write_text("schema_version = [broken\n", encoding="utf-8")
+        self.refused("plan", "cannot load reviewer pin", "--ref", REF)
 
-            r2 = fill("D00 T01 §2")
-            self.assertEqual(r2.returncode, 0, r2.stderr)
-            self.assertIn("- Fidelity: `none (Surface: no)`.", out.read_text(encoding="utf-8"))
+    def test_committed_section_only_in_git_resolves_and_refuses_contradiction(self):
+        # Initialize a git repo with the section committed, then remove it from working tree and have graph return empty body.
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=self.root, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=self.root, check=True)
+        todo_p = self.root / TODO
+        todo_p.parent.mkdir(parents=True, exist_ok=True)
+        todo_p.write_text(f"## 7. Example\n\n**Surface:** no\n**Threat model:** {self.TM}\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-qm", "init"], cwd=self.root, check=True)
+        sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
+        todo_p.unlink()
+        (self.root / "scripts" / "todo-graph.py").write_text(textwrap.dedent(f"""\
+            import json
+            print(json.dumps({{"ref": {REF!r}, "path": {TODO!r}, "number": 7, "body": "", "exit": 0}}))
+        """), encoding="utf-8")
+        text = self.ok("round", "--candidate", sha, "--ref", REF, "--fidelity", "none (Surface: no)",
+                       "--purpose", "Test.", "--governing", "docs/plan.md", common=False)
+        self.assertIn(f"- Threat model: {self.TM}", text)
+        self.refused("round", "contradicts", "--candidate", sha, "--ref", REF, "--fidelity", "none (Surface: no)",
+                     "--threat-model", "Linux only.", "--purpose", "Test.", "--governing", "docs/plan.md", common=False)
 
-            r3 = fill("D00 T01 §3")
-            self.assertEqual(r3.returncode, 2)
-            self.assertIn("unambiguous Surface", r3.stderr)
+    def test_mismatched_todo_path_is_refused_against_ref(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=self.root, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=self.root, check=True)
+        t1 = self.root / TODO
+        t2 = self.root / "todo/00-reviewer/TODO-02-other.md"
+        t1.parent.mkdir(parents=True, exist_ok=True)
+        t1.write_text(f"## 7. Real\n\n**Surface:** no\n**Threat model:** {self.TM}\n", encoding="utf-8")
+        t2.write_text("## 7. Other\n\n**Surface:** no\n**Threat model:** Linux only.\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-qm", "two-todos"], cwd=self.root, check=True)
+        sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
+        self.refused("plan", "does not match section", "--candidate", sha, "--ref", REF,
+                     "--todo", "todo/00-reviewer/TODO-02-other.md", "--governing", "docs/plan.md", common=False)
 
-            r4 = fill("D00 T01 §4")
-            self.assertEqual(r4.returncode, 2)
-            self.assertIn("unambiguous Surface", r4.stderr)
+    def test_standalone_with_and_without_explicit_threat_model(self):
+        without = self.ok("reconciliation")
+        self.assertNotIn("- Threat model:", without)
+        with_tm = self.ok("reconciliation", "--threat-model", self.TM)
+        self.assertIn(f"- Threat model: {self.TM}", with_tm)
 
-            # Default resolve stays human-readable while --json emits machine JSON.
-            human = subprocess.run(
-                [sys.executable, "-B", str(repo / "scripts/todo-graph.py"), "resolve", "D00 T01 §1"],
-                capture_output=True, text=True, timeout=60, cwd=repo,
-            )
-            self.assertEqual(human.returncode, 0)
-            self.assertIn("path       todo/00-core/TODO-01-alpha.md", human.stdout)
+    def test_ref_with_exact_match_and_contradiction_refusal(self):
+        exact = self.ok("completion", "--ref", REF, "--threat-model", self.TM)
+        self.assertIn(f"- Threat model: {self.TM}", exact)
+        self.refused("completion", "contradicts", "--ref", REF, "--threat-model", "Linux only.")
+        self.refused("completion", "must not be blank", "--ref", REF, "--threat-model", "   ")
+
+    def test_ref_without_graph_helper_handles_optional_threat_model(self):
+        (self.root / "scripts" / "todo-graph.py").unlink()
+        omitted = self.ok("round", "--ref", REF)
+        self.assertNotIn("- Threat model:", omitted)
+        explicit = self.ok("round", "--ref", REF, "--threat-model", self.TM)
+        self.assertIn(f"- Threat model: {self.TM}", explicit)
+
+    def test_enabled_pin_refuses_missing_threat_model(self):
+        (self.root / "scripts" / "todo-graph.py").write_text(textwrap.dedent(f"""\
+            import json
+            print(json.dumps({{"ref": {REF!r}, "path": {TODO!r}, "number": 7,
+                              "body": "## 7. Example\\n\\n**Surface:** no\\n", "exit": 0}}))
+        """), encoding="utf-8")
+        shutil.copy(SCRIPTS / "review_pin.py", self.root / "scripts" / "review_pin.py")
+        (self.root / ".conclave").mkdir(exist_ok=True)
+        (self.root / ".conclave" / "reviewers.toml").write_text(textwrap.dedent("""\
+            schema_version = 1
+            [reviewers.sol]
+            cli = "codex"
+            model = "gpt-6.1-sol"
+            [routes]
+            claude = ["sol"]
+            [schedule]
+            policy = "three-pass"
+            threat_model = true
+            [schedule.plan]
+            lenses = ["plan"]
+            [[schedule.rounds]]
+            lenses = ["adversarial"]
+            [schedule.completion]
+            lenses = ["plan-delivery"]
+            [schedule.reconciliation]
+            lenses = ["adversarial", "plan-delivery"]
+        """), encoding="utf-8")
+        self.refused("reconciliation", "has no **Threat model:** line", "--ref", REF)
+
+    def test_default_pin_plan_prompt_omits_threat_model_and_instructions_for_absent_blank_or_duplicate(self):
+        for label, extra_line in (
+            ("absent", ""),
+            ("blank", "**Threat model:**   \\n"),
+            ("duplicate", "**Threat model:** a\\n**Threat model:** b\\n"),
+        ):
+            with self.subTest(case=label):
+                (self.root / "scripts" / "todo-graph.py").write_text(textwrap.dedent(f"""\
+                    import json
+                    print(json.dumps({{"ref": {REF!r}, "path": {TODO!r}, "number": 7,
+                                      "body": "## 7. Example\\n\\n**Surface:** no\\n{extra_line}", "exit": 0}}))
+                """), encoding="utf-8")
+                text = self.ok("plan", "--ref", REF)
+                self.assertNotIn("- Threat model:", text)
+                self.assertNotIn("accept the section's proposed", text)
+
+    def test_unreadable_findings_file_refuses_instead_of_falling_back_to_candidate(self):
+        bad_bytes = self.root / "docs/reviews/00-reviewer/D00-T01-s7.md"
+        bad_bytes.parent.mkdir(parents=True, exist_ok=True)
+        bad_bytes.write_bytes(b"\xff\xfe\x00invalid utf8")
+        self.refused("reconciliation", "cannot be read to recover the accepted threat model", "--ref", REF,
+                     "--findings", "docs/reviews/00-reviewer/D00-T01-s7.md")
+        bad_dir = self.root / "docs/reviews/00-reviewer/as-dir.md"
+        bad_dir.mkdir(parents=True, exist_ok=True)
+        self.refused("reconciliation", "cannot be read to recover the accepted threat model", "--ref", REF,
+                     "--findings", "docs/reviews/00-reviewer/as-dir.md")
 
 
 if __name__ == "__main__":

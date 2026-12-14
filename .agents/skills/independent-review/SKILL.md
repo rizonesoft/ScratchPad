@@ -9,17 +9,17 @@ Your own review is not enough for a nontrivial change: a different model reviews
 
 | Work written by | `--writer` | Reviewer (as installed) | Fallback |
 | --- | --- | --- | --- |
-| Claude Code | `claude` | `astra`: `gpt-6.2-astra` through `codex`, medium then low | none |
-| Antigravity | `agy` (or `gemini`) | `astra`: `gpt-6.2-astra` through `codex`, medium then low | none |
+| Claude Code | `claude` | `astra`: `gpt-6.3-astra` through `codex`, medium then low | none |
+| Antigravity | `agy` (or `gemini`) | `astra`: `gpt-6.3-astra` through `codex`, medium then low | none |
 
-Claude Code and Antigravity write; Codex only reviews. The installed pin routes both writers to GPT-6.2 Astra through the Codex CLI in a read-only sandbox. Codex has no writer route. A route names exactly one reviewer of another model family.
+Claude Code and Antigravity write; Codex only reviews. The installed pin routes both writers to GPT-6.3 Astra through the Codex CLI in a read-only sandbox. Codex has no writer route. A route names exactly one reviewer of another model family, with one exception: a pin that sets `same_family = ["codex"]` (top level, before the first table) may route `codex = ["astra"]`, so a Codex runner's campaign is reviewed by Codex. Only Codex may be named there; the pin refuses any other writer.
 
-The pin's `[schedule]` sets each pass's lenses and optional reasoning effort, so the writer never picks them, and it has two shapes. The installed pin gives Astra medium effort for plan and initial round reviews, then low for completion and reconciliation. Check which one applies first: `python scripts/review_pin.py --check` loads the pin, and `[schedule] policy` says which flow runs. `python scripts/review_pin.py --lenses <kind>` prints a three-pass pin's lenses for a pass and `--caps` prints its `pass_cap` and `no_progress_cap`.
+The pin's `[schedule]` sets each pass's lenses and optional reasoning effort, so the writer never picks them, and it has two shapes. The installed pin gives Astra medium effort for plan and initial round reviews, then low for completion and reconciliation. Check which one applies first: `python scripts/review_pin.py --check` loads the pin, and `[schedule] policy` says which flow runs. `python scripts/review_pin.py --lenses <kind>` prints a three-pass pin's lenses for a pass and `--caps` prints its `pass_cap`, `at_cap`, `no_progress_cap` and `recurrence_cap`.
 
 - **Three-pass** (`policy = "three-pass"`, what a new install starts on): a plan review before the build, one round after it, one completion review of the final candidate, and a reconciliation only after a pass that returned gaps.
 - **Rotation** (no `policy` key): a plan review, a completion review, then rounds at falling effort and one lens per round until a round has no `P1` or `P2` finding.
 
-Proportionality: only a failure that can happen in real operation with real input is `P1` or `P2`; a contrived scenario (a hand-edited record, a tool used against its contract, an input no real user or tool produces) is `P3` at most.
+Severity is graded by impact times likelihood under `SEVERITY_RUBRIC` in `scripts/review_pin.py`, which `scripts/review-dispatch.py` appends to every pass: it grades and never filters, and requires `Path:` and `Evidence:` on every `P1` and `P2`.
 
 ## Steps
 
@@ -34,7 +34,7 @@ Proportionality: only a failure that can happen in real operation with real inpu
 3. Run the pass naming the agent that wrote the change as the writer, never another: a writer the pin does not route refuses, which is no review. Pass `--surface` when the change ships a user-facing surface (`Surface: yes`), so the `design` lens joins:
 
    ```bash
-   python3 scripts/review-dispatch.py --kind round --candidate <full SHA> --writer agy --prompt <scratch>/review-prompt.md --record <receipts>/<topic>.md
+   python3 scripts/review-dispatch.py --kind round --candidate <full SHA> --writer agy --writer-model <exact model id> --prompt <scratch>/review-prompt.md --record <receipts>/<topic>.md
    ```
 
    On Windows use `python` instead of `python3`; the command is otherwise the same.
